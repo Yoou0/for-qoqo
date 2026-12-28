@@ -246,6 +246,10 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 #envelope{width:69%}
 .trayStamp{width:39px;height:49px}
 #tray{grid-template-columns:repeat(4,39px)}
+
+/* v10: mailbox stays exactly in place like the reference; envelope flies to it */
+#mailboxWrap{width:140px;top:88px;right:-6px}
+#envelope{z-index:6}
 </style>
 </head>
 <body>
@@ -571,29 +575,20 @@ function checkBoth(){
   posting=true;
   setStatus('Posting...');
   const env=$('#envelope'), mb=$('#mailboxWrap'), stage=$('#stage').getBoundingClientRect();
-  ['#lock','#welcome','#secret','#heartDiv','#dots','#pinMsg','#pad','#tray'].forEach(s=>{const el=$(s);if(el)el.classList.add('fadeOut');});
-  const mr=mb.getBoundingClientRect();
-  const mbDx=(stage.left+stage.width/2)-(mr.left+mr.width/2);
-  const mbDy=(stage.top+stage.height*0.30)-(mr.top+mr.height/2);
-  mb.animate([
-    {transform:'translate(0,0) scale(1)'},
-    {transform:`translate(${mbDx}px,${mbDy}px) scale(1.28)`}
-  ],{duration:700,delay:250,easing:'cubic-bezier(.4,.05,.3,1)',fill:'forwards'});
-  setTimeout(()=>mb.classList.add('open'),850);
-  const er=env.getBoundingClientRect();
-  const slotX=stage.left+stage.width/2;
-  const slotY=stage.top+stage.height*0.30-mr.height*1.28/2+mr.height*1.28*0.115;
+  const mr=mb.getBoundingClientRect(), er=env.getBoundingClientRect();
+  const slotX=mr.left+mr.width*0.50, slotY=mr.top+mr.height*0.115;
   const dx=slotX-(er.left+er.width/2), dy=slotY-(er.top+er.height/2);
-  const endScale=(mr.width*1.28*0.52)/er.width;
+  const endScale=(mr.width*0.52)/er.width;
+  setTimeout(()=>mb.classList.add('open'),350);
   env.animate([
     {transform:'translate(0,0) scale(1)',opacity:1},
-    {transform:`translate(${dx*0.4}px,${dy*0.62}px) scale(${1-(1-endScale)*0.55})`,opacity:1,offset:.55},
+    {transform:`translate(${dx*0.45}px,${dy*0.66}px) scale(${1-(1-endScale)*0.55})`,opacity:1,offset:.55},
     {transform:`translate(${dx}px,${dy}px) scale(${endScale})`,opacity:1,offset:.86},
-    {transform:`translate(${dx}px,${dy+14}px) scale(${endScale*0.94})`,opacity:0}
-  ],{duration:1050,delay:950,easing:'cubic-bezier(.45,.05,.3,1)',fill:'forwards'});
-  setTimeout(()=>mb.classList.remove('open'),2050);
-  setTimeout(()=>{statusEl.innerHTML='<b>POSTED</b>&nbsp; Posted';},2200);
-  setTimeout(()=>openBook('#book','#pin'),2750);
+    {transform:`translate(${dx}px,${dy+12}px) scale(${endScale*0.94})`,opacity:0}
+  ],{duration:1100,delay:300,easing:'cubic-bezier(.45,.05,.3,1)',fill:'forwards'});
+  setTimeout(()=>mb.classList.remove('open'),1450);
+  setTimeout(()=>{statusEl.innerHTML='<b>POSTED</b>&nbsp; Posted';},1600);
+  setTimeout(()=>openBook('#book','#pin'),2150);
 }
 
 /* ---------- scrapbook continue ---------- */
