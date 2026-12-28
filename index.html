@@ -219,6 +219,22 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 #tray{grid-template-columns:repeat(4,42px);gap:6px 11px;margin-top:7px}
 .trayStamp{width:42px;height:52px}
 #lockStatus{margin-top:7px}
+
+/* v8: envelope bigger facing viewer, smaller text/numbers, exact posting motion */
+#welcome{font-size:35px}
+#secret{font-size:19px}
+#pad button{width:45px;height:45px;font-size:20px}
+#pad{gap:5px 22px}
+#envelope{width:66%;margin-top:8px}
+#slots{top:7px;right:10px;gap:6px}
+.slot{width:39px;height:48px}
+#tray{grid-template-columns:repeat(4,43px);gap:6px 11px;margin-top:7px}
+.trayStamp{width:43px;height:54px}
+.slot.filled img:last-child{animation:stampPop .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stampPop{0%{transform:scale(1.35) rotate(-4deg)}100%{transform:scale(1) rotate(0)}}
+#envelope{width:62%}
+.trayStamp{width:41px;height:51px}
+#tray{grid-template-columns:repeat(4,41px)}
 </style>
 </head>
 <body>
@@ -542,9 +558,17 @@ function checkBoth(){
   if(posting||!pinDone||!stampsDone)return;
   posting=true;
   setStatus('Posting...');
-  setTimeout(()=>$('#envelope').classList.add('posting'),350);
-  setTimeout(()=>{statusEl.innerHTML='<b>POSTED</b>&nbsp; Posted';},1250);
-  setTimeout(()=>openBook('#book','#pin'),1750);
+  const env=$('#envelope'), stage=$('#stage').getBoundingClientRect(), er=env.getBoundingClientRect();
+  const slotX=stage.left+stage.width*0.795, slotY=stage.top+stage.height*0.305;
+  const dx=slotX-(er.left+er.width/2), dy=slotY-(er.top+er.height/2);
+  env.animate([
+    {transform:'translate(0,0) scale(1) rotate(0deg)',opacity:1},
+    {transform:`translate(${dx*0.55}px,${dy*0.72}px) scale(.55) rotate(-3deg)`,opacity:1,offset:.55},
+    {transform:`translate(${dx}px,${dy}px) scale(.16) rotate(2deg)`,opacity:.92,offset:.88},
+    {transform:`translate(${dx}px,${dy+6}px) scale(.13) rotate(2deg)`,opacity:0}
+  ],{duration:1150,delay:300,easing:'cubic-bezier(.45,.05,.3,1)',fill:'forwards'});
+  setTimeout(()=>{statusEl.innerHTML='<b>POSTED</b>&nbsp; Posted';},1500);
+  setTimeout(()=>openBook('#book','#pin'),2050);
 }
 
 /* ---------- scrapbook continue ---------- */
