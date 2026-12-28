@@ -43,9 +43,19 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0b1712}
     const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?1600:7800;
     setTimeout(finishIntro,duration);
   });
+  intro.addEventListener('error',()=>{
+    // If the opening scene cannot load, never leave the visitor on a blank screen.
+    if(site.contentDocument?.readyState==='complete')finishIntro();
+    else site.addEventListener('load',finishIntro,{once:true});
+  });
+  // A stalled intro should not block the original site indefinitely.
+  setTimeout(()=>{
+    if(!finished && site.contentDocument?.readyState==='complete')finishIntro();
+  },12000);
   site.addEventListener('error',()=>{
-    site.style.visibility='visible';
-    intro.remove();
+    // The original document itself failed; keep the browser from showing a blank frame.
+    document.body.replaceChildren(document.createTextNode('Unable to load the site. Please refresh the page.'));
+    document.body.style.cssText='display:grid;place-items:center;color:#f5e9e1;font:16px sans-serif;background:#0b1712';
   });
 })();
 </script>
