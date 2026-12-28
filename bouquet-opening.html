@@ -1,39 +1,53 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090609"><title>Midnight Garden — for qoqo</title><style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090609}canvas{display:block;width:100%;height:100%;touch-action:manipulation}.caption{position:fixed;bottom:max(22px,5vh);left:0;right:0;text-align:center;color:#f5e9e1;text-shadow:0 1px 16px #000;font:clamp(24px,6vw,40px) Georgia,serif;letter-spacing:.12em;pointer-events:none}.caption small{display:block;margin-top:8px;font:9px Arial;letter-spacing:.3em;color:#c9b8b2;text-transform:uppercase}
-</style></head><body><canvas id="c"></canvas><div class="caption">for qoqo<small>midnight garden · no. 16 · rose bouquet</small></div><script>
-(()=>{
-const cv=document.getElementById('c'),ctx=cv.getContext('2d',{alpha:false});let W,H,D,t0=performance.now();
-const TAU=Math.PI*2,chars=' .:-=+*o%#@',red=['#18050b','#5d1022','#a91e39','#e34b5d','#ffd0c7'],pink=['#200c13','#753044','#c86b80','#f1a9b5','#fff0ed'],paper=['#211b18','#514538','#96836a','#d5c6a9','#fff4df'],green=['#071b10','#17452a','#397342','#75a15b','#d7e6a9'],satin=['#19040b','#510b20','#9d1838','#e04c67','#ffc4cb'];
-const smooth=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
-function resize(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;ctx.setTransform(D,0,0,D,0,0)}
-addEventListener('resize',resize);resize();
-const roses=[{x:0,y:1.3,z:0,s:.29}];for(let j=0;j<5;j++){let a=(18+72*j)*Math.PI/180;roses.push({x:.35*Math.cos(a),y:1.17,z:.35*Math.sin(a),s:.275})}for(let j=0;j<5;j++){let a=(54+72*j)*Math.PI/180,front=Math.abs(Math.sin(a)+1)<.2,rr=front?.44:.52;roses.push({x:rr*Math.cos(a),y:front?1.04:1,z:rr*Math.sin(a),s:front?.25:.265})}
-const petals=[];roses.forEach((r,k)=>{for(let i=0;i<15;i++){let q=i/14;petals.push({k,i,q,spin:Math.random()*TAU,seed:Math.random()*TAU})}});
-const falling=Array.from({length:24},()=>({x:(Math.random()-.5)*3.6,y:Math.random()*4,z:(Math.random()-.5)*1.8,p:Math.random()*TAU,s:.7+Math.random()*.6}));
-const motes=Array.from({length:110},()=>({x:Math.random(),y:Math.random(),p:Math.random()*TAU,s:Math.random()}));
-function project(x,y,z,yaw,pitch){let X=x*Math.cos(yaw)+z*Math.sin(yaw),Z=-x*Math.sin(yaw)+z*Math.cos(yaw),Y=y-.58;let yy=Y*Math.cos(pitch)-Z*Math.sin(pitch),zz=Y*Math.sin(pitch)+Z*Math.cos(pitch)+3;let f=Math.min(W,H)*1.55;return [W/2+f*X/zz,H*.52-f*yy/zz,zz]}
-function glyph(x,y,z,ch,col,size){if(x<-20||x>W+20||y<-20||y>H+20)return;ctx.fillStyle=col;ctx.font='bold '+size+'px monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(ch,x,y)}
-function tone(pal,b){let i=Math.max(0,Math.min(3,Math.floor(b*4))),u=b*4-i;let a=pal[i],bb=pal[i+1];let A=[1,3,5].map((_,j)=>parseInt(a.slice(1).match(/../g)[j],16)),B=[1,3,5].map((_,j)=>parseInt(bb.slice(1).match(/../g)[j],16));return '#'+A.map((v,j)=>Math.round(v+(B[j]-v)*u).toString(16).padStart(2,'0')).join('')}
-function drawPetals(yaw,pitch,open){let jobs=[];const uSteps=Math.max(5,Math.min(9,Math.round(Math.min(W,H)/90))),vSteps=Math.max(3,Math.min(5,Math.round(Math.min(W,H)/150)));for(const p of petals){let r=roses[p.k],q=p.q,angle=p.spin+p.i*2.399+kTime*.018,tilt=1.95-(.9*q*open),len=r.s*(.28+.72*q),width=len*(.34+.3*q);for(let j=0;j<uSteps;j++){let u=j/(uSteps-1),theta=tilt+(Math.PI/2-tilt)*u;for(let m=0;m<vSteps;m++){let v=(m/(vSteps-1)-.5)*2,az=angle+v*(.48+.42*q),rad=len*Math.sin(theta)*(1+.13*q*open*Math.pow(u,2));let x=r.x+rad*Math.cos(az),y=r.y+len*Math.cos(theta),z=r.z+rad*Math.sin(az)+width*v*v*.18;let P=project(x,y,z,yaw,pitch),shade=.2+.43*Math.max(0,Math.cos(az)*.4+.5)+.3*u;let pal=p.k%4===1?pink:red;jobs.push({x:P[0],y:P[1],z:P[2],ch:chars[Math.max(1,Math.min(9,Math.floor(shade*10)))],col:tone(pal,shade),size:Math.max(7,Math.min(12,10/P[2]))})}}}jobs.sort((a,b)=>b.z-a.z);jobs.forEach(p=>glyph(p.x,p.y,p.z,p.ch,p.col,p.size))}
-let kTime=0;
-function draw(now){let elapsed=(now-t0)/1000;kTime=elapsed;let phase=(elapsed%15),open=smooth(.3,3.6,phase)*(1-smooth(11.5,14,phase)),yaw=.36*Math.sin(elapsed*.42)+.08*Math.sin(elapsed*.84),pitch=-.34;
-ctx.clearRect(0,0,W,H);let bg=ctx.createRadialGradient(W*.5,H*.43,0,W*.5,H*.43,Math.max(W,H)*.72);bg.addColorStop(0,'#24131a');bg.addColorStop(.55,'#100a10');bg.addColorStop(1,'#030306');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
-motes.forEach(m=>{let x=m.x*W+Math.sin(elapsed*.3+m.p)*12,y=m.y*H+Math.cos(elapsed*.25+m.p)*12;ctx.globalAlpha=.12+m.s*.22;ctx.fillStyle='#ffe4c6';ctx.fillRect(x,y,1+m.s*1.4,1+m.s*1.4)});ctx.globalAlpha=1;
-// base crystal platform
-let baseY=H*.83;ctx.save();ctx.translate(W/2,baseY);ctx.scale(1,.22);let gr=ctx.createRadialGradient(0,0,4,0,0,W*.25);gr.addColorStop(0,'#d5e3ed');gr.addColorStop(.45,'#647b8b');gr.addColorStop(1,'#10151d');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(0,0,W*.25,0,TAU);ctx.fill();ctx.restore();
-for(let i=0;i<26;i++){let a=i/26*TAU,r=W*.13+Math.sin(i*4)*W*.018,x=W/2+Math.cos(a)*r,y=baseY-8-Math.abs(Math.sin(a*3))*28;glyph(x,y,1,'✦','#a9c9dc',8+Math.sin(i)*4)}
-// stems and foliage behind wrap
-for(let i=0;i<roses.length;i++){let r=roses[i],a=Math.atan2(r.z,r.x),end=project(r.x*.12,.15,r.z*.12,yaw,pitch),top=project(r.x,r.y-.12,r.z,yaw,pitch);ctx.strokeStyle='#315b37';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(end[0],end[1]);ctx.quadraticCurveTo((end[0]+top[0])/2+Math.sin(a)*10,H*.72,top[0],top[1]);ctx.stroke();for(let j=0;j<2;j++){let u=.35+j*.2,x=end[0]+(top[0]-end[0])*u,y=end[1]+(top[1]-end[1])*u;ctx.fillStyle='#3d7847';ctx.beginPath();ctx.ellipse(x+(j?12:-12),y,13,4,a+(j?-.5:.5),0,TAU);ctx.fill()}}
-drawPetals(yaw,pitch,open);
-// pleated wrapping paper cone
-ctx.save();ctx.translate(W/2,H*.72);ctx.beginPath();ctx.moveTo(-W*.17,-H*.27);ctx.lineTo(W*.17,-H*.27);ctx.lineTo(W*.105,H*.13);ctx.quadraticCurveTo(0,H*.19,-W*.105,H*.13);ctx.closePath();let pg=ctx.createLinearGradient(-W*.16,0,W*.16,0);pg.addColorStop(0,'#45382d');pg.addColorStop(.25,'#d2c1a4');pg.addColorStop(.5,'#f0e3c9');pg.addColorStop(.75,'#a28b6b');pg.addColorStop(1,'#382a24');ctx.fillStyle=pg;ctx.fill();ctx.strokeStyle='#ead9b7';ctx.globalAlpha=.55;for(let i=-6;i<=6;i++){ctx.beginPath();ctx.moveTo(i*W*.022,-H*.26);ctx.lineTo(i*W*.014,H*.12);ctx.stroke()}ctx.restore();ctx.globalAlpha=1;
-// satin bow
-ctx.save();ctx.translate(W/2,H*.76);ctx.strokeStyle='#a51c3b';ctx.lineWidth=Math.max(8,W*.018);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-5,0);ctx.bezierCurveTo(-W*.12,-H*.08,-W*.12,H*.02,-W*.025,H*.015);ctx.moveTo(5,0);ctx.bezierCurveTo(W*.12,-H*.08,W*.12,H*.02,W*.025,H*.015);ctx.stroke();ctx.fillStyle='#d53b58';ctx.beginPath();ctx.ellipse(0,0,9,7,0,0,TAU);ctx.fill();ctx.lineWidth=Math.max(5,W*.012);ctx.beginPath();ctx.moveTo(-4,4);ctx.quadraticCurveTo(-W*.04,H*.1,-W*.07,H*.16);ctx.moveTo(4,4);ctx.quadraticCurveTo(W*.04,H*.1,W*.07,H*.16);ctx.stroke();ctx.restore();
-// gold koi charm
-ctx.save();ctx.translate(W/2+W*.08,H*.89);ctx.rotate(-.18);ctx.fillStyle='#d9a64b';ctx.strokeStyle='#f3cf83';ctx.lineWidth=1.4;ctx.beginPath();ctx.ellipse(0,0,13,5,0,0,TAU);ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(-13,0);ctx.lineTo(-20,-5);ctx.lineTo(-18,0);ctx.lineTo(-20,5);ctx.closePath();ctx.fill();ctx.beginPath();ctx.arc(7,-1,1.2,0,TAU);ctx.fillStyle='#24130c';ctx.fill();ctx.restore();
-// drifting petals
-falling.forEach(p=>{let yy=(p.y+phase*.22*p.s)%4;let P=project(p.x+Math.sin(elapsed+p.p)*.1,2.3-yy,p.z,yaw,pitch);glyph(P[0],P[1],P[2],'.','rgba(255,160,177,.85)',10)});
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000"><title>Kokina — winter bouquet</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000}canvas{display:block;width:100%;height:100%}
+</style></head><body><canvas id="scene"></canvas><script>
+(()=>{'use strict';
+const c=document.getElementById('scene'),g=c.getContext('2d',{alpha:false}),TAU=Math.PI*2;
+let W=0,H=0,D=1,start=performance.now();
+const rand=(a,b)=>a+Math.random()*(b-a),clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),sm=(a,b,v)=>{let x=clamp((v-a)/(b-a));return x*x*(3-2*x)};
+function resize(){D=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;g.setTransform(D,0,0,D,0,0)}addEventListener('resize',resize);resize();
+const snow=Array.from({length:220},()=>({x:Math.random(),y:Math.random(),z:rand(.3,1),p:rand(0,TAU)}));
+const bulbs=Array.from({length:96},(_,i)=>({i,a:i/96*TAU*4.5,y:.2+i/96*.8}));
+const clusters=Array.from({length:50},(_,i)=>{let y=rand(-1,1),a=i*2.399,r=Math.sqrt(1-y*y);return{x:Math.cos(a)*r*rand(.35,.98),y,z:Math.sin(a)*r*rand(.35,.98),berries:Array.from({length:15},()=>({x:rand(-1,1),y:rand(-1,1),z:rand(-1,1),r:rand(2.5,4.5)}))}});
+const leafs=Array.from({length:290},(_,i)=>({a:i*2.399,len:rand(15,35),y:rand(-.9,.9),side:i%2?1:-1}));
+const flakes=Array.from({length:64},()=>({x:rand(-1,1),y:rand(.0,1),r:rand(1,4),p:rand(0,TAU)}));
+function fit(){return Math.min(W/390,H/690)}
+function text(x,y,s,col,size=8){g.font='bold '+size+'px monospace';g.textAlign='center';g.textBaseline='middle';g.fillStyle=col;g.fillText(s,x,y)}
+function line(x1,y1,x2,y2,col,w=1){g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()}
+function ellipse(x,y,rx,ry,col,rot=0){g.fillStyle=col;g.beginPath();g.ellipse(x,y,rx,ry,rot,0,TAU);g.fill()}
+function draw(ms){let t=(ms-start)/1000,phase=clamp(t/15),thaw=sm(.08,.82,phase),warm=sm(.36,.96,phase),s=fit(),cx=W/2,base=H*.82;
+g.fillStyle='#000';g.fillRect(0,0,W,H);
+// frozen ground and atmospheric snow
+let grd=g.createLinearGradient(0,base-30,0,H);grd.addColorStop(0,'#182330');grd.addColorStop(.28,'#778b9e');grd.addColorStop(1,'#080d14');g.fillStyle=grd;g.fillRect(0,base-12,W,H-base+12);
+for(let i=0;i<90;i++){let x=(i*97%1000)/1000*W,y=base+Math.sin(i*7)*18+rand(0,.01),a=.15+.3*Math.sin(i);line(x,y,x+rand(3,18),y,'rgba(205,226,246,'+Math.max(.08,a)+')',.6)}
+// crystalline shards around the base
+for(let i=0;i<36;i++){let a=i/36*TAU,r=rand(94,146)*s,x=cx+Math.cos(a)*r,y=base-18-Math.abs(Math.sin(a*3))*rand(18,72)*s,h=rand(42,105)*s,w=rand(5,12)*s;g.save();g.translate(x,y);g.rotate(Math.cos(a)*.25);g.beginPath();g.moveTo(0,-h);g.lineTo(w,-h*.35);g.lineTo(w*.35,0);g.lineTo(-w*.5,0);g.closePath();g.fillStyle='rgba(105,166,211,'+(.15+.15*Math.sin(i))+')';g.fill();g.strokeStyle='rgba(205,237,255,.65)';g.lineWidth=1;g.stroke();g.restore()}
+// bouquet structure: stems and leaves
+const top=base-310*s, domeW=125*s;
+for(let i=0;i<24;i++){let a=i/24*TAU,x=cx+Math.cos(a)*rand(18,70)*s,y=base-34*s;line(x,y,cx+Math.cos(a)*rand(35,105)*s,top+rand(10,120)*s,'#426448',1.2*s)}
+for(const l of leafs){let x=cx+Math.cos(l.a)*rand(45,130)*s,y=top+((l.y+1)/2)*170*s,dx=Math.cos(l.a)*l.len*s*l.side,dy=-l.len*s*.48;g.save();g.translate(x,y);g.rotate(Math.atan2(dy,dx));g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(dx*.5,-5*s,dx,0);g.quadraticCurveTo(dx*.5,7*s,0,0);g.fillStyle=thaw>.5?'#205c38':'#426b77';g.fill();line(0,0,dx,0,'rgba(182,208,165,.5)',.6);g.restore()}
+// 50 dense berry clusters, frost melts to vivid scarlet
+for(const b of clusters){let x=cx+b.x*83*s,y=top+58*s+b.y*115*s,z=b.z;for(const q of b.berries){let bx=x+q.x*12*s,by=y+q.y*12*s;let radius=q.r*s;let red=thaw;let col='rgb('+Math.round(92+red*134)+','+Math.round(110-red*104)+','+Math.round(150-red*132)+')';let grad=g.createRadialGradient(bx-radius*.35,by-radius*.4,1,bx,by,radius*1.4);grad.addColorStop(0,'#fff4ed');grad.addColorStop(.25,col);grad.addColorStop(1,red>.5?'#650514':'#71899d');ellipse(bx,by,radius,radius*1.12,grad);ellipse(bx-radius*.3,by-radius*.35,radius*.2,radius*.17,'rgba(255,255,255,'+(.25+.5*thaw)+')')}} 
+// oranges, pine cones and tiny gold ornament
+for(let i=0;i<3;i++){let a=[2.8,4.6,5.8][i],x=cx+Math.cos(a)*78*s,y=top+115*s+Math.sin(a)*25*s,r=18*s;ellipse(x,y,r,r,'#b85b16');ellipse(x,y,r*.84,r*.84,'#f7a52c');ellipse(x,y,r*.69,r*.69,'#ffd477');for(let k=0;k<10;k++){let q=k/10*TAU;line(x,y,x+Math.cos(q)*r*.65,y+Math.sin(q)*r*.65,'#f7e2a5',1)}}
+for(let i=0;i<2;i++){let x=cx+(i?70:-60)*s,y=top+155*s;ellipse(x,y,13*s,19*s,'#684c39');for(let k=0;k<6;k++)line(x-10*s+k*4*s,y-12*s,x-5*s+k*4*s,y+12*s,'#b38b68',1.2)}
+ellipse(cx+22*s,top+185*s,7*s,6*s,'#dcae45');
+// warm spiral bulbs illuminate sequentially
+for(const b of bulbs){let lit=sm(b.i/96-.06,b.i/96+.16,warm);let x=cx+Math.cos(b.a)*((55+30*b.y)*s),y=top+(b.y*180-10)*s;let glow=g.createRadialGradient(x,y,0,x,y,12*s);glow.addColorStop(0,'rgba(255,174,78,'+(.8*lit)+')');glow.addColorStop(1,'rgba(255,125,34,0)');g.fillStyle=glow;g.beginPath();g.arc(x,y,12*s,0,TAU);g.fill();ellipse(x,y,2.1*s,2.1*s,'rgba(255,221,157,'+(.15+.85*lit)+')')}
+// kraft paper cone, cold blue-grey transitions to warm kraft brown
+g.save();g.beginPath();g.moveTo(cx-103*s,top+205*s);g.lineTo(cx+103*s,top+205*s);g.lineTo(cx+57*s,base-20*s);g.quadraticCurveTo(cx,base+3*s,cx-57*s,base-20*s);g.closePath();let pg=g.createLinearGradient(cx-105*s,0,cx+105*s,0);pg.addColorStop(0,'#526d83');pg.addColorStop(.25,'#8da5b8');pg.addColorStop(.5,'#c8d4dc');pg.addColorStop(1,'#435d75');let brown=g.createLinearGradient(cx-100*s,0,cx+100*s,0);brown.addColorStop(0,'#6d4228');brown.addColorStop(.45,'#c49a6e');brown.addColorStop(1,'#71472e');g.fillStyle=pg;g.save();g.globalAlpha=1-warm;g.fill();g.restore();g.fillStyle=brown;g.globalAlpha=warm;g.fill();g.globalAlpha=1;g.strokeStyle='rgba(248,222,190,.65)';for(let i=-5;i<=5;i++){line(cx+i*16*s,top+207*s,cx+i*10*s,base-27*s,'rgba(245,218,185,.55)',1*s)}g.restore();
+// red satin bow reveal
+let bowA=sm(.43,.84,phase);g.save();g.translate(cx,base-76*s);g.globalAlpha=.12+.88*bowA;g.strokeStyle='#a90829';g.lineWidth=10*s;g.lineCap='round';g.beginPath();g.moveTo(-4*s,0);g.bezierCurveTo(-72*s,-40*s,-78*s,34*s,-14*s,8*s);g.moveTo(4*s,0);g.bezierCurveTo(72*s,-40*s,78*s,34*s,14*s,8*s);g.stroke();ellipse(0,2*s,9*s,8*s,'#e12b49');g.lineWidth=7*s;g.beginPath();g.moveTo(-3*s,8*s);g.quadraticCurveTo(-24*s,54*s,-39*s,73*s);g.moveTo(3*s,8*s);g.quadraticCurveTo(24*s,54*s,39*s,73*s);g.stroke();g.restore();
+// loose berries on snowy floor
+for(let i=0;i<8;i++){let x=cx+(i-3.5)*25*s,y=base-5*s+Math.sin(i*3)*4*s;ellipse(x,y,5*s,5*s,'#a80b20');ellipse(x-1*s,y-2*s,1.5*s,1.2*s,'#ffd4d5')}
+// persistent snowfall
+for(const f of snow){let x=((f.x+Math.sin(t*.22+f.p)*.025+1)%1)*W,y=((f.y+t*(.035+f.z*.035))%1)*H;let alpha=.25+.65*f.z;ellipse(x,y,1.1*f.z,1.5*f.z,'rgba(225,239,255,'+alpha+')')}
+for(const f of flakes){let x=cx+f.x*190*s+Math.sin(t+f.p)*8*s,y=base-30*s-((f.y+t*.07)%1)*220*s;text(x,y,'✧','rgba(196,226,255,.7)',8*f.r)}
+// ASCII character texture overlay: restrained glyphs follow highlights and contours
+const glyphs='kokina ruscusleaf winterbouquet snowfall frozen';for(let yy=0;yy<H;yy+=7){for(let xx=0;xx<W;xx+=6){let dx=(xx-cx)/(130*s),dy=(yy-(top+110*s))/(230*s),d=dx*dx+dy*dy;if(d<1.2&&Math.random()<.18){let ch=glyphs[(Math.floor(xx*13+yy*7)+Math.floor(t*3))%glyphs.length];text(xx,yy,ch,thaw>.55?'rgba(255,190,178,.32)':'rgba(219,239,255,.35)',6)}}}
+text(72,H*.925,'diamondart.dev','#dedee5',12);
 requestAnimationFrame(draw)}
 requestAnimationFrame(draw);
-})();
-</script></body></html>
+})();</script></body></html>
