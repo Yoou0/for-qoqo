@@ -152,6 +152,27 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 #finale h2{font-family:'Great Vibes',cursive;font-size:52px;font-weight:400;margin-top:10px}
 #finale p{font-style:italic;font-size:20px;margin-top:8px}
+
+/* ---------- merged lock page v2: clean stacked layout, no overlaps ---------- */
+#pin{display:flex;flex-direction:column;align-items:stretch;padding:calc(env(safe-area-inset-top,0px) + 58px) 18px calc(env(safe-area-inset-bottom,0px) + 12px)}
+#pin.hidden{display:none}
+#lockHead{position:static;flex:none}
+#lockHead h1{font-size:27px}
+#welcome{font-size:30px}
+#secret{font-size:15.5px}
+#pinCard{position:static;width:auto;flex:none;margin-top:10px;display:flex;align-items:center;gap:6px;padding:10px 14px;border-radius:18px}
+#pinInner{flex:1;display:flex;flex-direction:column;align-items:center}
+#lock{width:22px;height:22px}
+#dots{margin:9px 0 0}
+#pinMsg{height:20px;font-size:16px}
+#pad{grid-template-columns:repeat(3,42px);gap:1px 6px;margin-top:2px}
+#pad button{height:36px;font-size:20px}
+#pinCard.done{justify-content:center;padding:9px 18px}
+#envelope{position:relative;left:auto;right:auto;bottom:auto;flex:none;height:21dvh;min-height:138px;margin-top:14px}
+#tray{position:static;flex:none;margin-top:12px}
+.trayStamp{width:54px;height:67px}
+#lockStatus{position:static;transform:none;flex:none;align-self:center;margin-top:10px}
+.slot{width:48px;height:59px}
 </style>
 </head>
 <body>
