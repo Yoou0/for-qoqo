@@ -576,6 +576,8 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 /* v59 vivid saturated winter flowers, natural light */
 #flood{filter:saturate(1.4) contrast(1.05) brightness(1.0)!important}
 #flood::after{background:radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.06),rgba(255,255,255,.10) 75%)!important;mix-blend-mode:normal!important}
+/* v60 seal above flap root */
+#koiSealL,#koiSealR{z-index:9!important}
 </style>
 </head>
 <body>
@@ -678,7 +680,7 @@ const words=['my darling','my beloved','my sweetheart','my soulmate','my sunshin
 let wi=0, loadTimer=null, loadingDone=false;
 function showPin(){
   if(loadingDone)return; loadingDone=true;
-  clearInterval(loadTimer);
+  clearTimeout(loadTimer);
   $('#pin').classList.remove('hidden');
   $('#loading').classList.add('hidden');
   setTimeout(()=>$('#songPill').classList.add('show'),350);
@@ -690,7 +692,7 @@ function showPin(){
     wi++;
     if(wi>=words.length){$('#tapHint').classList.add('show');return;}
     const el=$('#loadWord'); if(!el)return; el.style.opacity=0;
-    setTimeout(()=>{el.textContent=words[wi];
+    setTimeout(()=>{if(loadingDone)return;el.textContent=words[wi];
       el.style.letterSpacing=wi>=words.length-3?'.16em':'.04em';
       el.style.opacity=1;},last3?420:230);
     nextWord();
