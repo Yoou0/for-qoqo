@@ -661,6 +661,7 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 #poemText{font-family:'Amiri',serif!important;font-weight:700;font-size:19px!important;line-height:2.15!important;position:relative;z-index:2}
 /* v101 envelope gone when open */
 #koiEnvWrap.open #koiEnvBack,#koiEnvWrap.open #koiEnvFront,#koiEnvWrap.open #koiFlap{opacity:0!important;transition:opacity 1s ease .5s!important}
+#koiEnvWrap.broken #koiEnvBack,#koiEnvWrap.broken #koiEnvFront,#koiEnvWrap.broken #koiFlap{opacity:0!important}
 </style>
 </head>
 <body>
@@ -1370,7 +1371,7 @@ wrap.addEventListener('click',function(e){
  else if(state==='reading'){/* double tap handled below */}
 },true);
 page.addEventListener('click',function(e){
- if(state==='poem'&&window.__throwLetters&&!e.target.closest('#songPill')){window.__throwLetters=false;
+ if(state==='reading'&&window.__throwLetters&&!e.target.closest('#songPill')){window.__throwLetters=false;
   state='falling';
   wrap.classList.remove('reading');
   setTimeout(function(){
