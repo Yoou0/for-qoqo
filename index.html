@@ -549,6 +549,12 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 @keyframes dropGo{0%{opacity:1;transform:translate(0,0)}55%{opacity:1;transform:translate(var(--dx),-46px)}100%{opacity:0;transform:translate(calc(var(--dx)*1.5),4px)}}
 /* v51 seal no frame root fix */
 #koiSealL,#koiSealR{filter:none!important;background:none!important;border-radius:0!important;object-fit:contain!important}
+/* v52 glitch fixes root causes */
+#koiEnvWrap:not(.open):not(.broken) #koiSealL,#koiEnvWrap:not(.open):not(.broken) #koiSealR{opacity:0!important}
+#koiEnvWrap.open #koiLetter{transition:transform 1.15s cubic-bezier(.3,.8,.25,1) .45s,opacity .25s ease .45s!important}
+#koiEnvWrap.reading{width:min(34%,152px)!important}
+#koiEnvWrap.reading #koiLetter{width:190%!important;left:-45%!important;right:auto!important;transform:translateY(-38%)!important;height:150%!important}
+#snowCanvas{opacity:.55}
 </style>
 </head>
 <body>
