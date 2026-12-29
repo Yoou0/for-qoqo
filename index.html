@@ -681,6 +681,14 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 #koiLetter2{width:min(78vw,300px)!important;height:min(52dvh,440px)!important}
 @keyframes letterOut{0%{transform:translate(-50%,-38%) scale(.35);opacity:0}35%{opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
 #letterPhoto,#letterPhoto2{width:58%!important;height:52%!important;top:0!important;object-position:center 8%!important}
+/* v108 two letters choice smaller full photo */
+#koiEnvWrap.choosing #koiLetter,#koiEnvWrap.choosing #koiLetter2{position:fixed!important;left:50%!important;top:54%!important;width:min(62vw,230px)!important;height:min(44dvh,360px)!important;z-index:30!important;opacity:1!important;animation:letterOut 1.6s cubic-bezier(.25,.8,.25,1) both;cursor:pointer}
+#koiEnvWrap.choosing #koiLetter{transform:translate(-78%,-50%) rotate(-7deg)!important}
+#koiEnvWrap.choosing #koiLetter2{transform:translate(-22%,-50%) rotate(7deg)!important}
+#koiEnvWrap.reading #koiLetter{width:min(74vw,280px)!important;height:min(50dvh,420px)!important}
+#koiLetter2.frontLetter{position:fixed!important;left:50%!important;top:54%!important;width:min(74vw,280px)!important;height:min(50dvh,420px)!important;transform:translate(-50%,-50%)!important;opacity:1!important;z-index:31!important}
+#koiLetter.behindLetter,#koiLetter2.behindLetter{position:fixed!important;left:50%!important;top:54%!important;width:min(68vw,250px)!important;height:min(46dvh,380px)!important;transform:translate(-50%,-48%) rotate(-3deg)!important;opacity:.65!important;z-index:29!important}
+#letterPhoto,#letterPhoto2{width:62%!important;height:100%!important;object-position:center 30%!important}
 </style>
 </head>
 <body>
@@ -1386,7 +1394,7 @@ var TEXT='بحبك قدّ البحر وسمكاته';
 sent.innerHTML=TEXT.split('').map(function(c){return '<span>'+c+'</span>';}).join('');
 var state='closed';
 wrap.addEventListener('click',function(e){
- if(state==='closed'){state='reading';wrap.classList.add('open','reading');window.__typeLetter&&window.__typeLetter();if(navigator.vibrate)navigator.vibrate([18,40,26]);}
+ if(state==='closed'){state='reading';wrap.classList.add('open','choosing');window.__typeLetter&&window.__typeLetter();document.querySelector('#poemText').textContent=POEM_TEXT;if(navigator.vibrate)navigator.vibrate([18,40,26]);}
  else if(state==='reading'){/* double tap handled below */}
 },true);
 page.addEventListener('click',function(e){
@@ -1418,16 +1426,23 @@ page.addEventListener('click',function(e){
 var wrap=document.querySelector('#koiEnvWrap'),page=document.querySelector('#oceanPage');
 var lastTap=0,lastTarget=null;
 function dbl(e){
- var onLetter=!!e.target.closest('#koiLetter,#koiLetter2');
- if(!onLetter||e.target.closest('#songPill'))return;
- var l2=document.querySelector('#koiLetter2');
- if(!window.__poemShown){
-   window.__poemShown=true;
-   document.querySelector('#koiLetter').classList.add('letterFall');
-   setTimeout(function(){l2.classList.add('show');document.querySelector('#poemText').textContent=POEM_TEXT;},700);
- }else if(!window.__lettersGone){
+ var l1=document.querySelector('#koiLetter'),l2=document.querySelector('#koiLetter2');
+ var on1=!!e.target.closest('#koiLetter'),on2=!!e.target.closest('#koiLetter2');
+ if(e.target.closest('#songPill'))return;
+ if(!window.__chosen){
+   if(on1){window.__chosen=1;wrap.classList.remove('choosing');wrap.classList.add('reading');l2.classList.add('behindLetter');}
+   else if(on2){window.__chosen=2;wrap.classList.remove('choosing');wrap.classList.add('reading2');l2.classList.add('show','frontLetter');l1.classList.add('behindLetter');}
+   return;
+ }
+ if(window.__chosen&&!window.__firstDone&&(on1||on2)){
+   window.__firstDone=true;
+   if(window.__chosen===1){l1.classList.add('letterFall');l2.classList.remove('behindLetter');l2.classList.add('show','frontLetter');}
+   else{l2.classList.add('letterFall');l1.classList.remove('behindLetter');wrap.classList.add('reading');}
+   return;
+ }
+ if(window.__firstDone&&!window.__lettersGone&&(on1||on2)){
    window.__lettersGone=true;
-   l2.classList.add('letterFall');
+   l1.classList.add('letterFall');l2.classList.add('letterFall');
    window.__throwLetters=true;
    setTimeout(function(){page.dispatchEvent(new MouseEvent('click',{bubbles:true}));},300);
  }
