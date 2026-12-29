@@ -713,6 +713,11 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 #koiEnvWrap.choosing::after{content:'';position:fixed;left:50%;top:54%;width:320px;height:320px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,205,120,.28),transparent 65%);pointer-events:none;z-index:28;animation:glowPulse 3s ease-in-out infinite}
 @keyframes glowPulse{0%,100%{opacity:.55}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){#koiEnvWrap *{animation-duration:.01s!important;transition-duration:.01s!important}}
+/* v114 cinematic real selectors */
+#koiEnvWrap.open #koiEnvBack,#koiEnvWrap.open #koiEnvFront{opacity:.55!important}
+#koiEnvWrap.open #koiSealL{transform:translate(-130%,60%) rotate(-42deg) scale(.7)!important;opacity:0!important;transition:all 1.5s cubic-bezier(.4,.02,.6,1)!important}
+#koiEnvWrap.open #koiSealR{transform:translate(30%,70%) rotate(46deg) scale(.7)!important;opacity:0!important;transition:all 1.5s cubic-bezier(.4,.02,.6,1)!important}
+#koiEnvWrap.open #koiFlap{opacity:.75!important}
 </style>
 </head>
 <body>
