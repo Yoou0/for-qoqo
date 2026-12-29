@@ -700,6 +700,19 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 /* v112 audit fixes */
 #koiLetter.letterFall,#koiLetter2.letterFall{animation:none!important}
 #koiLetter,#koiLetter2{will-change:transform,opacity}
+/* v113 cinematic letter reveal */
+#koiEnvWrap.open #koiEnvBack,#koiEnvWrap.open #koiEnvFront{opacity:.55!important;transform:translateY(46px) scale(.92);transition:all 2.4s ease 1.2s!important}
+#koiEnvWrap.open #koiFlap{transform:rotateX(178deg);transform-origin:top center;transition:transform 1.6s cubic-bezier(.3,.8,.25,1) .8s!important;opacity:.7!important}
+#koiEnvWrap .sealHalf{transition:all 1.4s cubic-bezier(.4,.02,.6,1)!important}
+#koiEnvWrap.open .sealHalf.left{transform:translate(-26px,54px) rotate(-38deg) scale(.7);opacity:0!important}
+#koiEnvWrap.open .sealHalf.right{transform:translate(26px,62px) rotate(42deg) scale(.7);opacity:0!important}
+#koiEnvWrap.choosing #koiLetter{animation:paperRiseL 2.6s cubic-bezier(.25,.8,.25,1) .9s both}
+#koiEnvWrap.choosing #koiLetter2{animation:paperRiseR 2.6s cubic-bezier(.25,.8,.25,1) .55s both}
+@keyframes paperRiseL{0%{transform:translate(-50%,-18%) rotate(0deg) scale(.45);opacity:0}30%{opacity:1}100%{transform:translate(-78%,-50%) rotate(-7deg) scale(1);opacity:1}}
+@keyframes paperRiseR{0%{transform:translate(-50%,-18%) rotate(0deg) scale(.45);opacity:0}30%{opacity:1}100%{transform:translate(-22%,-50%) rotate(7deg) scale(1);opacity:1}}
+#koiEnvWrap.choosing::after{content:'';position:fixed;left:50%;top:54%;width:320px;height:320px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,205,120,.28),transparent 65%);pointer-events:none;z-index:28;animation:glowPulse 3s ease-in-out infinite}
+@keyframes glowPulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#koiEnvWrap *{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
 </head>
 <body>
