@@ -786,7 +786,7 @@ kv.addEventListener('timeupdate',()=>{if(kv.currentTime>=7.8&&!kv.paused){kv.pau
 /* song */
 const song=$('#song'); let playing=false;
 song.addEventListener('timeupdate',()=>{if(song.duration&&song.currentTime>song.duration-4){var lt=document.querySelector('#lyricTop');if(lt)lt.style.opacity=Math.max(0,(song.duration-song.currentTime)/4);}});
-song.addEventListener('ended',()=>{playing=false;var lt=document.querySelector('#lyricTop');if(lt)lt.style.opacity=0;$('#playBtn').textContent='▶';$('#disc').classList.remove('spin');$('#songPill').classList.remove('playing');});
+song.loop=true;song.addEventListener('ended',()=>{song.currentTime=0;song.play().catch(()=>{});});
 function startSong(){
   if(playing)return;
   song.play().then(()=>{playing=true;$('#songTitle').textContent='Lovesong';
