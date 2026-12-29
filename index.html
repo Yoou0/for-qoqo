@@ -580,6 +580,12 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 #lockStatus{display:none!important}
 /* v62 hint smaller elegant */
 #pinMsg{font-size:13.5px!important;letter-spacing:.06em;color:#dfeaf5!important;text-shadow:0 0 14px rgba(170,205,255,.5),0 2px 8px rgba(0,0,0,.8)!important}
+/* v64 tiny glass ripple */
+#ripple{width:54px!important;height:16px!important}
+#ripple.go{animation:none!important;opacity:1!important}
+#ripple.go::before{animation:ringTiny 1.5s ease-out forwards!important}
+#ripple.go::after{animation:ringTiny 1.5s ease-out .3s forwards!important}
+@keyframes ringTiny{0%{opacity:.85;transform:scale(.55)}100%{opacity:0;transform:scale(1.45)}}
 </style>
 </head>
 <body>
