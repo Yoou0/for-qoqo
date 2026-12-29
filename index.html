@@ -637,6 +637,13 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 @keyframes riseL{0%{transform:translate(-50%,-78%) scale(.26) rotate(0);opacity:0}16%{opacity:1}52%{transform:translate(-60%,-84%) scale(.66) rotate(-3deg);opacity:1}100%{transform:translate(-82%,-50%) rotate(-6deg);opacity:1}}
 @keyframes riseR{0%{transform:translate(-50%,-78%) scale(.26) rotate(0);opacity:0}16%{opacity:1}52%{transform:translate(-40%,-84%) scale(.66) rotate(3deg);opacity:1}100%{transform:translate(-18%,-50%) rotate(6deg);opacity:1}}
 #seaSentence{z-index:5}
+/* v126 comprehensive letter poetry fix */
+#paperLetter{padding:17% 13% 47% 35%}
+#paperPoetry{padding:14% 11% 14% 43%;display:flex;align-items:center}
+#poemText{width:100%;font-size:8.4cqw;line-height:2}
+#letterText{font-size:7.8cqw;line-height:1.5;color:#33200e}
+.cinePaper.fall{filter:none!important;box-shadow:none!important}
+#cine.gone{display:none!important}
 </style>
 </head>
 <body>
@@ -1368,7 +1375,7 @@ cine.addEventListener('click',function(e){
    gone=true;pL.classList.add('fall');pP.classList.add('fall');
    var sent=document.querySelector('#seaSentence');
    setTimeout(function(){
-     cine.style.display='none';
+     cine.classList.add('gone');cine.style.display='none';
      sent.innerHTML='بحبك قدّ البحر وسمكاته'.split('').map(function(c){return '<span>'+c+'</span>';}).join('');
      sent.classList.add('show');
      sent.querySelectorAll('span').forEach(function(s,i){setTimeout(function(){s.classList.add('on');},i*90);});
