@@ -1130,7 +1130,7 @@ $('#revealBtn')&&$('#revealBtn').addEventListener('click',()=>{
 /* Golden Koi — faithful JS port of golden-koi/main.py (pythonwsumy) */
 (function(){
 const TAU=Math.PI*2,RADIUS=286,RAMP='.:-=+*#%@';
-const PALETTES=[[[45,20,10],[152,74,29],[236,156,67],[255,230,170]],[[34,31,26],[117,108,89],[220,211,188],[255,249,230]]];
+const PALETTES=[[[45,20,10],[152,74,29],[236,156,67],[255,230,170]],[[6,6,10],[38,40,50],[118,126,142],[238,243,252]]];
 const PROFILE=[[0,0],[8,21],[25,36],[57,49],[105,56],[157,55],[211,47],[267,37],[318,26],[367,15],[399,9],[428,10]];
 const clamp=v=>Math.max(0,Math.min(1,v)),smooth=v=>{v=clamp(v);return v*v*(3-2*v);};
 const mix=(a,b,w)=>a.map((x,i)=>Math.round(x+(b[i]-x)*w));
@@ -1170,7 +1170,7 @@ for(const side of[-1,1]){
 function glyphColor(variant,value,patch){
   const v=Math.round(clamp(value)*20)/20,p=Math.round(clamp(patch)*7)/7;
   let c=ink(PALETTES[variant],v);
-  c=variant===1?mix(c,ink(PALETTES[0],v),p*.68):mix(c,[106,37,13],p*.48);
+  c=variant===1?mix(c,[70,76,92],p*.5):mix(c,[106,37,13],p*.48);
   return `rgb(${c[0]},${c[1]},${c[2]})`;}
 const FISH=[0,1].map(variant=>({
   variant,
@@ -1237,7 +1237,7 @@ function frame(now){window.__koiOX=((window.__koiOX||0)+(((window.__koiTX||0)*0.
     for(const[s,gain]of[[53,.85],[111,1],[174,.74],[234,.42]]){
       const[x,y]=pose(fish,phase,s,heading,radius);
       const rg=ctx.createRadialGradient(x,y,0,x,y,150*scale);
-      const col=fish.variant===0?'255,170,80':'240,225,190';
+      const col=fish.variant===0?'255,170,80':'190,200,220';
       rg.addColorStop(0,`rgba(${col},${.10*gain})`);rg.addColorStop(1,`rgba(${col},0)`);
       ctx.fillStyle=rg;ctx.beginPath();ctx.arc(x,y,150*scale,0,TAU);ctx.fill();}}
   ctx.globalCompositeOperation='source-over';
