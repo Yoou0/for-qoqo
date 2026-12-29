@@ -563,6 +563,9 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 #koiEnvWrap.open #koiSealR{transform:translate(-40%,-46%) rotate(5deg)!important;opacity:1!important;transition:transform 1.1s cubic-bezier(.4,.02,.25,1) .3s,opacity .4s ease!important}
 #koiEnvWrap.broken #koiSealL{transform:translate(-78%,-96%) rotate(-10deg)!important;opacity:1!important}
 #koiEnvWrap.broken #koiSealR{transform:translate(-40%,-46%) rotate(5deg)!important;opacity:1!important}
+/* v55 seal halves fade at open */
+#koiEnvWrap.open #koiSealL{opacity:0!important;transition:transform 1s cubic-bezier(.4,.02,.25,1) .25s,opacity .9s ease .35s!important}
+#koiEnvWrap.open #koiSealR{opacity:0!important;transition:transform 1s cubic-bezier(.4,.02,.25,1) .25s,opacity .9s ease .35s!important}
 </style>
 </head>
 <body>
