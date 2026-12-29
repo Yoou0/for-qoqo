@@ -568,7 +568,6 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 /* v57 seal halves always, warm transition */
 #koiEnvWrap:not(.open) #koiSealL,#koiEnvWrap:not(.open) #koiSealR{opacity:1!important}
 #koiEnvWrap.open #koiSealL,#koiEnvWrap.open #koiSealR{opacity:0!important}
-#koiEnvWrap.broken #koiSealL,#koiEnvWrap.broken #koiSealR{opacity:1!important}
 #flood{filter:sepia(.55) saturate(1.05) hue-rotate(-12deg) brightness(1.02)!important}
 /* v58 flood warm overlay root */
 #flood::after{background:radial-gradient(ellipse at 50% 42%,rgba(255,214,170,.14),rgba(255,190,140,.22) 70%,rgba(255,226,190,.30))!important}
@@ -595,6 +594,7 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 #koiLetter{clip-path:inset(0 0 0 0)}
 #koiEnvWrap:not(.reading) #koiLetter{max-height:118%}
 #koiEnvWrap{transition:transform 1.4s cubic-bezier(.3,.8,.25,1),width .9s ease}
+#koiEnvWrap.broken #koiSealL,#koiEnvWrap.broken #koiSealR{opacity:0!important;visibility:hidden!important}
 </style>
 </head>
 <body>
