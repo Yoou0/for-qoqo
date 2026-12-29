@@ -727,6 +727,7 @@ kv.addEventListener('timeupdate',()=>{if(kv.currentTime>=7.8&&!kv.paused){kv.pau
 
 /* song */
 const song=$('#song'); let playing=false;
+song.addEventListener('ended',()=>{playing=false;$('#playBtn').textContent='▶';$('#disc').classList.remove('spin');$('#songPill').classList.remove('playing');});
 function startSong(){
   if(playing)return;
   song.play().then(()=>{playing=true;$('#songTitle').textContent='Lovesong';
