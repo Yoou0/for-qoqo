@@ -1399,21 +1399,19 @@ page.addEventListener('click',function(e){
 var wrap=document.querySelector('#koiEnvWrap'),page=document.querySelector('#oceanPage');
 var lastTap=0,lastTarget=null;
 function dbl(e){
- var now=Date.now();var onLetter=!!e.target.closest('#koiLetter,#koiLetter2');
- if(now-lastTap<380){
-   if(onLetter&&wrap.classList.contains('reading')&&!document.querySelector('#koiLetter2').classList.contains('show')){
-     document.querySelector('#koiLetter').classList.add('behind');
-     var l2=document.querySelector('#koiLetter2');l2.classList.add('show');
-     document.querySelector('#poemText').textContent=POEM_TEXT;
-     window.__poemShown=true;
-   }else if(!onLetter&&window.__poemShown){
-     window.__throwLetters=true;
-     document.querySelector('#koiLetter').classList.add('letterFall');
-     document.querySelector('#koiLetter2').classList.add('letterFall');
-     setTimeout(function(){page.dispatchEvent(new MouseEvent('click',{bubbles:true}));},300);
-   }
-   lastTap=0;
- }else lastTap=now;
+ var onLetter=!!e.target.closest('#koiLetter,#koiLetter2');
+ if(!onLetter||e.target.closest('#songPill'))return;
+ var l2=document.querySelector('#koiLetter2');
+ if(!window.__poemShown){
+   window.__poemShown=true;
+   document.querySelector('#koiLetter').classList.add('letterFall');
+   setTimeout(function(){l2.classList.add('show');document.querySelector('#poemText').textContent=POEM_TEXT;},700);
+ }else if(!window.__lettersGone){
+   window.__lettersGone=true;
+   l2.classList.add('letterFall');
+   window.__throwLetters=true;
+   setTimeout(function(){page.dispatchEvent(new MouseEvent('click',{bubbles:true}));},300);
+ }
 }
 page.addEventListener('click',dbl,true);
 // autoscroll slow, hold pauses, manual scroll ok
