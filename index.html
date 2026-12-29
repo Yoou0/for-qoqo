@@ -829,7 +829,7 @@ function checkBoth(){
   const endScale=(mr.width*0.56)/er.width;
   const envH=er.height*endScale;
   const dx=slotX-(er.left+er.width/2);
-  const dy=(slotY+envH/2)-(er.top+er.height/2);
+  const dy=(slotY+envH/2)-((er.top+er.height/2)-(window.__glideY||0));
   /* brass flap strip above the envelope at the slot line */
   const flap=document.createElement('div');
   flap.style.cssText=`position:absolute;z-index:8;pointer-events:none;left:${mr.left-stage.left+mr.width*0.30}px;top:${slotY-stage.top-6}px;width:${mr.width*0.58}px;height:9px;border-radius:3px;background:linear-gradient(180deg,#d9b36a,#a97f3d);box-shadow:0 2px 5px rgba(60,40,10,.45)`;
