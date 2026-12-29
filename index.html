@@ -445,6 +445,9 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
   #stage{width:min(520px,calc(100dvh*0.62));border-radius:18px}
   body{display:grid;place-items:center;background:#05070d}
 }
+/* v36 pin shake */
+#dots.shake{animation:pinShake .45s ease}
+@keyframes pinShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
 </style>
 </head>
 <body>
@@ -637,8 +640,8 @@ function press(k){
       setTimeout(()=>{checkBoth();},2400);
     }else{
       locked=true; wrongTries++; $('#pinMsg').textContent=wrongTries>=2?'when were you born, beautiful?':'try again, my love';
-      $('#pinInner').classList.add('shake');
-      setTimeout(()=>{entered='';renderDots();$('#pinMsg').textContent='';$('#pinInner').classList.remove('shake');locked=false;},650);
+      $('#dots').classList.add('shake');
+      setTimeout(()=>{entered='';renderDots();if(wrongTries<2)$('#pinMsg').textContent='';$('#dots').classList.remove('shake');locked=false;},650);
     }
   }
 }
