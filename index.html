@@ -592,7 +592,7 @@ function showPin(){
   loadTimer=setTimeout(()=>{
     wi++;
     if(wi>=words.length){$('#tapHint').classList.add('show');return;}
-    const el=$('#loadWord'); el.style.opacity=0;
+    const el=$('#loadWord'); if(!el)return; el.style.opacity=0;
     setTimeout(()=>{el.textContent=words[wi];
       el.style.letterSpacing=wi>=words.length-3?'.16em':'.04em';
       el.style.opacity=1;},last3?420:230);
@@ -751,7 +751,7 @@ function openBook(targetId='#book',hideId='#pin'){
   sizeFlood();
   const t0=performance.now(), CLOSE=850, HOLD=2400, OPEN=460;
   let swapped=false;
-  function frame(now){window.__koiOX=((window.__koiOX||0)+(((window.__koiTX||0)*0.28)-(window.__koiOX||0))*0.04);window.__koiOY=((window.__koiOY||0)+(((window.__koiTY||0)*0.28)-(window.__koiOY||0))*0.04);size();
+  function frame(now){
     const t=now-t0;
     if(t<CLOSE){
       const p=easeInOut(t/CLOSE);
@@ -771,6 +771,8 @@ function openBook(targetId='#book',hideId='#pin'){
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+  setTimeout(()=>{if(!swapped){swapped=true;$(targetId).classList.remove('hidden');const hd=$(hideId);if(hd)hd.classList.add('hidden');}},CLOSE+150);
+  setTimeout(()=>{const f=$('#flood');if(f)f.style.display='none';const p=$(hideId);if(p&&hideId==='#pin')p.remove();},CLOSE+HOLD+OPEN+400);
 }
 
 /* letter modal */
@@ -955,7 +957,7 @@ $('#revealBtn')&&$('#revealBtn').addEventListener('click',()=>{
   for(let y=-0.06;y<1.08;y+=0.085)for(let x=-0.1;x<1.12;x+=0.16)
     items.push({x:x+(rnd()-0.5)*0.04,y:y+(rnd()-0.5)*0.03,s:0.24*(0.8+rnd()*0.5),rot:(rnd()-0.5)*0.8,img:Math.floor(rnd()*6)});
   const t0=performance.now();let swapped=false;
-  function frame(now){window.__koiOX=((window.__koiOX||0)+(((window.__koiTX||0)*0.28)-(window.__koiOX||0))*0.04);window.__koiOY=((window.__koiOY||0)+(((window.__koiTY||0)*0.28)-(window.__koiOY||0))*0.04);size();
+  function frame(now){window.__koiOX=((window.__koiOX||0)+(((window.__koiTX||0)*0.28)-(window.__koiOX||0))*0.04);window.__koiOY=((window.__koiOY||0)+(((window.__koiTY||0)*0.28)-(window.__koiOY||0))*0.04);CX=W/2+(window.__koiOX||0)*W;CY=H/2+(window.__koiOY||0)*H;window.__koiOX=((window.__koiOX||0)+(((window.__koiTX||0)*0.28)-(window.__koiOX||0))*0.04);window.__koiOY=((window.__koiOY||0)+(((window.__koiTY||0)*0.28)-(window.__koiOY||0))*0.04);CX=W/2+(window.__koiOX||0)*W;CY=H/2+(window.__koiOY||0)*H;
     const t=now-t0;
     ctx.clearRect(0,0,W,H);
     if(t<3000){
@@ -1100,7 +1102,7 @@ function drawFish(fish,phase){
     ctx.fillStyle=`rgb(${c[0]},${c[1]},${c[2]})`;
     ctx.beginPath();ctx.arc(CX+r*scale*Math.cos(bend),CY+r*scale*Math.sin(bend),(j%13?1:2)*scale,0,TAU);ctx.fill();}
 }
-function frame(now){window.__koiOX=((window.__koiOX||0)+(((window.__koiTX||0)*0.28)-(window.__koiOX||0))*0.04);window.__koiOY=((window.__koiOY||0)+(((window.__koiTY||0)*0.28)-(window.__koiOY||0))*0.04);size();
+function frame(now){window.__koiOX=((window.__koiOX||0)+(((window.__koiTX||0)*0.28)-(window.__koiOX||0))*0.04);window.__koiOY=((window.__koiOY||0)+(((window.__koiTY||0)*0.28)-(window.__koiOY||0))*0.04);CX=W/2+(window.__koiOX||0)*W;CY=H/2+(window.__koiOY||0)*H;
   if(!running)return;
   const phase=((now/1000)%15)*TAU/15;
   const g=ctx.createRadialGradient(CX,CY,0,CX,CY,Math.max(W,H)*.62);
