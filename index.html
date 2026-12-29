@@ -640,6 +640,11 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 #koiLetter.behind{transform:translateY(-24%) scale(.94) rotate(-2deg)!important;opacity:.75!important;z-index:2!important;transition:all 1s ease!important}
 #koiLetter2.letterFall{transform:translateY(60dvh) rotate(7deg) scale(.55)!important;opacity:0!important;transition:transform 2.2s cubic-bezier(.4,.02,.6,1),opacity 2.2s ease-in!important}
 #lock{display:none!important}
+/* v93 photo clearer fixed text scrolls */
+#letterPhoto,#letterPhoto2{opacity:.34!important}
+#koiLetter{overflow:hidden!important}
+#letterText{height:100%;overflow-y:auto;scrollbar-width:none;padding-right:2px}
+#letterText::-webkit-scrollbar{display:none}
 </style>
 </head>
 <body>
@@ -1397,10 +1402,10 @@ page.addEventListener('click',dbl,true);
 // autoscroll slow, hold pauses, manual scroll ok
 var holding=false,scrollTimer=null;
 window.__autoScroll=function(){
- var el=document.querySelector('#koiLetter');if(!el)return;
+ var el=document.querySelector('#letterText');if(!el)return;
  clearInterval(scrollTimer);
  scrollTimer=setInterval(function(){
-   if(holding||el.classList.contains('behind'))return;
+   if(holding||document.querySelector('#koiLetter').classList.contains('behind'))return;
    if(el.scrollTop+el.clientHeight<el.scrollHeight-2)el.scrollTop+=0.45;
  },30);
  el.addEventListener('touchstart',function(){holding=true;},{passive:true});
