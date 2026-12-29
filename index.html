@@ -507,6 +507,16 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 #koiEnvWrap.fallen{transform:translate(-50%,33dvh) rotate(-7deg)!important}
 #koiEnvWrap.broken #koiSealL{transform:translate(-58%,-6%) rotate(-13deg)!important;opacity:1!important}
 #koiEnvWrap.broken #koiSealR{transform:translate(-42%,4%) rotate(11deg)!important;opacity:1!important}
+/* v45 fixes */
+#koiEnvWrap:not(.open) #koiLetter{transform:translateY(22%)!important;clip-path:inset(0 0 78% 0)}
+#koiLetter::after{opacity:0;transition:opacity .6s ease}
+#koiEnvWrap.reading #koiLetter::after{opacity:1}
+#koiEnvWrap.reading #koiLetter{background:radial-gradient(ellipse at 18% 8%,rgba(255,214,150,.5),transparent 55%),radial-gradient(ellipse at 88% 92%,rgba(196,140,80,.35),transparent 50%),linear-gradient(175deg,#f7e8c8,#eed9ae 55%,#e6c996)!important}
+#seaSentence{font-size:23px!important;width:68%!important}
+#sand{opacity:0!important;height:11%!important}
+#sand.show{opacity:.5!important}
+#koiEnvWrap.falling{transform:translate(-50%,33dvh) rotate(-16deg) scale(.7)!important}
+#koiEnvWrap.fallen{transform:translate(-50%,33dvh) rotate(-16deg) scale(.7)!important}
 </style>
 </head>
 <body>
