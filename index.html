@@ -1281,7 +1281,7 @@ setInterval(function(){
   setTimeout(function(){
    top.textContent=idx>=0?LINES[idx][1]:'';top.style.fontSize=(idx>=0&&LINES[idx][1].length>26?'14.5px':idx>=0&&LINES[idx][1].length>21?'16.5px':'18.5px');
    bot.textContent='';
-   top.style.opacity=.5;bot.style.opacity=.3;
+   var rem=a.duration?a.duration-a.currentTime:99;top.style.opacity=rem<4?Math.max(0,rem/4)*.5:.5;bot.style.opacity=.3;
   },260);
  }
 },400);
