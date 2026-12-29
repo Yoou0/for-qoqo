@@ -454,6 +454,9 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 .slotFlap{transform-origin:top center;transform:perspective(300px) rotateX(0deg);transition:transform .5s cubic-bezier(.4,.02,.3,1)}
 .slotFlap.open{transform:perspective(300px) rotateX(-72deg)}
 .slotFlap.closing{transition:transform .38s cubic-bezier(.3,1.6,.4,1)}
+/* v40 winter transition */
+#flood{filter:saturate(.82) brightness(1.12) hue-rotate(-8deg)}
+#flood::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,rgba(190,220,255,.10),rgba(140,180,240,.20) 70%,rgba(220,238,255,.34));mix-blend-mode:screen}
 </style>
 </head>
 <body>
