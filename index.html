@@ -639,6 +639,7 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 #letterPhoto2{position:absolute;right:0;top:0;height:100%;width:62%;object-fit:cover;object-position:center 30%;opacity:.20;filter:sepia(.35) saturate(.85);-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%);pointer-events:none}
 #koiLetter.behind{transform:translateY(-24%) scale(.94) rotate(-2deg)!important;opacity:.75!important;z-index:2!important;transition:all 1s ease!important}
 #koiLetter2.letterFall{transform:translateY(60dvh) rotate(7deg) scale(.55)!important;opacity:0!important;transition:transform 2.2s cubic-bezier(.4,.02,.6,1),opacity 2.2s ease-in!important}
+#lock{display:none!important}
 </style>
 </head>
 <body>
@@ -1298,7 +1299,7 @@ setInterval(function(){
  box.classList.toggle('show',!!on);
  if(!on)return;
  var a=document.querySelector('audio'); if(!a)return;
- var t=a.currentTime, idx=-1;
+ var t=a.currentTime+0.35, idx=-1;
  for(var i=0;i<LINES.length;i++){if(t>=LINES[i][0])idx=i;}
  if(idx!==cur){cur=idx;
   var top=document.querySelector('#lyricTop'),bot=document.querySelector('#lyricBottom');
