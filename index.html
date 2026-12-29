@@ -645,6 +645,9 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 #koiLetter{overflow:hidden!important}
 #letterText{height:100%;overflow-y:auto;scrollbar-width:none;padding-right:2px}
 #letterText::-webkit-scrollbar{display:none}
+/* v94 smooth letter emergence */
+#koiLetter{transition:transform 2s cubic-bezier(.25,.8,.25,1) .7s,opacity .8s ease .7s!important}
+#koiEnvWrap.reading #koiLetter{transition:transform 2s cubic-bezier(.25,.8,.25,1) .7s,opacity .8s ease .7s!important}
 </style>
 </head>
 <body>
