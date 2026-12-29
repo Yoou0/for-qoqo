@@ -598,6 +598,9 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 /* v69 letter watermark photo right faint */
 #letterPhoto{position:absolute;right:0;top:0;height:100%;width:62%;object-fit:cover;object-position:center 30%;opacity:.20;filter:sepia(.35) saturate(.85);-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%);pointer-events:none}
 #letterText{position:relative;z-index:2}
+/* v70 envelope falls until gone */
+#koiEnvWrap.falling{transform:translate(-50%,52dvh) rotate(-20deg) scale(.32)!important;opacity:0!important;transition:transform 3.4s cubic-bezier(.4,.02,.6,1),opacity 3.4s ease-in!important}
+#koiEnvWrap.fallen{transform:translate(-50%,52dvh) rotate(-20deg) scale(.32)!important;opacity:0!important}
 </style>
 </head>
 <body>
