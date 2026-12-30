@@ -644,6 +644,11 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 #letterText{font-size:7.8cqw;line-height:1.5;color:#33200e}
 .cinePaper.fall{filter:none!important;box-shadow:none!important}
 #cine.gone{display:none!important}
+/* v127 envelope letters comprehensive */
+#cine{width:min(30%,118px)}
+.cinePaper{width:min(38vw,148px)}
+.cinePaper.front{width:min(54vw,208px)}
+.cinePaper.fall{transform:translate(-50%,76dvh) rotate(-7deg) scale(.18)!important;opacity:0!important;transition:transform 2.4s cubic-bezier(.45,.02,.65,1),opacity 2.4s ease-in!important;filter:none!important}
 </style>
 </head>
 <body>
@@ -1345,7 +1350,7 @@ if(koiSec){function move(e){var t=e.touches?e.touches[0]:e;
 })();
 </script><script>
 (function(){
-var cine=document.querySelector('#cine'),page=document.querySelector('#oceanPage');
+var _ss=document.querySelector('#seaSentence');if(_ss&&!_ss.innerHTML){_ss.innerHTML='بحبك قدّ البحر وسمكاته'.split('').map(function(c){return '<span class="on">'+c+'</span>';}).join('');_ss.classList.add('show');}var cine=document.querySelector('#cine'),page=document.querySelector('#oceanPage');
 var pL=document.querySelector('#paperLetter'),pP=document.querySelector('#paperPoetry');
 var chosen=0,firstDone=false,gone=false;
 cine.addEventListener('click',function(e){
