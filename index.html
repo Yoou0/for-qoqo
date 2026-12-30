@@ -620,7 +620,7 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 .cinePaper.fall{transform:translate(-50%,76dvh) rotate(-7deg) scale(.18)!important;opacity:0!important;transition:transform 2.4s cubic-bezier(.45,.02,.65,1),opacity 2.4s ease-in!important;filter:none!important}
 /* v128 video fix */
 
-#letterText{font-size:7.4cqw}
+#letterText{font-size:6.9cqw;max-height:100%;overflow-y:auto}
 #seaSentence{opacity:.7!important;visibility:visible!important;z-index:4}
 #seaSentence span{opacity:1!important}
 /* v129 sentence hidden until papers gone */
@@ -653,10 +653,10 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 #letterText{color:#241505;line-height:1.28}
 #letterDate{font-size:6.2cqw;letter-spacing:.4px;margin-left:-4%}
 /* v140 text boundaries date */
-#paperLetter{padding:14% 12% 46% 7%;box-sizing:border-box}
+#paperLetter{padding:14% 12% 46% 12%;box-sizing:border-box;overflow:hidden}
 #letterDate{margin-left:0}
 /* v141: phase8 emergence + phase9/10 signature/ink/depth */
-#signature{font-family:'Great Vibes',cursive;font-style:normal;font-size:9cqw;font-weight:400;letter-spacing:0;position:relative;display:inline-block;clip-path:inset(0 0 0 0);margin-top:2px}
+#signature{font-family:'Great Vibes',cursive;font-style:normal;font-size:9cqw;font-weight:400;letter-spacing:0;position:relative;display:inline-block;clip-path:inset(0 100% 0 0);margin-top:2px}
 #signature::after{content:'';position:absolute;left:8%;right:-14%;bottom:6%;height:1.5px;border-radius:2px;background:linear-gradient(90deg,transparent,#241505 30%,#241505);transform:scaleX(0);transform-origin:left;opacity:.75}
 #signature.write::after{transition:transform .7s ease 1.7s;transform:scaleX(1)}
 #letterText{text-shadow:0 0 .35px rgba(36,21,5,.55)}
@@ -708,6 +708,7 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 #cineEnvBack,#cineEnvFront{width:118px !important;height:79px !important;object-fit:cover !important}
 #cineFlap{left:0 !important;right:0 !important;width:118px !important;overflow:hidden !important}
 #letterText p{margin:0 !important}
+#letterDate{margin-left:12% !important}
 </style>
 </head>
 <body>
