@@ -200,7 +200,6 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 #secret{font-family:'Dancing Script',cursive;font-size:21px;color:#5c705f}
 #heartDiv{display:flex;align-items:center;gap:10px;color:#3f5a45;font-size:14px;margin-top:3px}
 #heartDiv span{display:block;width:64px;height:1px;background:rgba(63,90,69,.55)}
-#dots{margin:9px 0 0}
 #pinMsg{height:19px;font-size:15.5px;color:#3f5a45}
 #pad{display:grid;grid-template-columns:repeat(3,50px);gap:7px 26px;margin-top:2px;justify-content:center}
 #pad button{width:50px;height:50px;border-radius:50%;background:rgba(253,248,238,.88);border:1.5px solid rgba(255,255,255,.9);box-shadow:0 4px 14px rgba(90,80,50,.22);font-size:22px;color:#3f5a45}
@@ -433,7 +432,6 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 @keyframes pinShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
 /* v39 slot opens to receive, then closes */
 #slotOpen{left:30%!important;top:16.6%!important;width:58%!important;height:15px!important;transform:scaleY(.14);transform-origin:top;transition:transform .45s cubic-bezier(.4,.02,.3,1);background:linear-gradient(180deg,#120d08,#2e2419 70%,#57432c);border-radius:2px;box-shadow:inset 0 4px 8px rgba(0,0,0,.9)}
-#mailboxWrap.open #slotOpen{transform:scaleY(1)}
 .slotFlap{transform-origin:top center;transform:perspective(300px) rotateX(0deg);transition:transform .5s cubic-bezier(.4,.02,.3,1)}
 .slotFlap.open{transform:perspective(300px) rotateX(-72deg)}
 .slotFlap.closing{transition:transform .38s cubic-bezier(.3,1.6,.4,1)}
@@ -768,7 +766,7 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
   <!-- ocean envelope -->
   <section id="oceanPage" class="screen hidden">
     <canvas id="koiCanvas"></canvas>
-    <div id="sand"></div><div id="ripple"></div><div id="seaSentence"></div><div id="lyrics"><div id="lyricTop"></div><div id="lyricBottom"></div></div><canvas id="dustHeart" width="240" height="220"></canvas><div id="cine">
+    <div id="seaSentence"></div><div id="lyrics"><div id="lyricTop"></div><div id="lyricBottom"></div></div><div id="cine">
       <div id="cineGlow"></div>
       <div id="paperPoetry" class="cinePaper"><div id="poemText"></div></div>
       <div id="paperLetter" class="cinePaper"><div id="letterText"></div></div>
