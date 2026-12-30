@@ -673,7 +673,8 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 #cine:active{transform:translate(-50%,-50%) scale(.985)}
 .cinePaper:active{filter:drop-shadow(0 12px 22px rgba(0,0,0,.5)) brightness(1.03)}
 /* v136 signature */
-#signature{font-family:'Playfair Display',serif;font-style:italic;font-size:11cqw;color:#241505;margin-top:10px;clip-path:inset(0 100% 0 0);animation:signWrite 2.2s ease forwards}
+#signature{font-family:'Playfair Display',serif;font-style:italic;font-size:11cqw;color:#241505;margin-top:10px;clip-path:inset(0 100% 0 0)}
+#signature.write{animation:signWrite 2.2s ease forwards}
 @keyframes signWrite{to{clip-path:inset(0 0 0 0)}}
 /* v137 paper physics */
 .cinePaper.front{animation:paperSway 6s ease-in-out infinite!important}
@@ -1381,7 +1382,7 @@ if(koiSec){function move(e){var t=e.touches?e.touches[0]:e;
 (function(){
 var _ss=document.querySelector('#seaSentence');if(_ss&&!_ss.innerHTML){_ss.innerHTML='بحبك قدّ البحر وسمكاته'.split('').map(function(c){return '<span class="on">'+c+'</span>';}).join('');_ss.classList.add('show');}var cine=document.querySelector('#cine'),page=document.querySelector('#oceanPage');
 var pL=document.querySelector('#paperLetter'),pP=document.querySelector('#paperPoetry');
-var chosen=0,firstDone=false,gone=false;
+var chosen=0,firstDone=false,gone=false;window.__resetCine=function(){chosen=0;firstDone=false;gone=false;};
 var _busy=0;cine.addEventListener('click',function(e){var _now=Date.now();if(_now-_busy<650)return;_busy=_now;
  if(e.target.closest('#songPill'))return;
  if(!cine.classList.contains('open')){
@@ -1395,7 +1396,7 @@ var _busy=0;cine.addEventListener('click',function(e){var _now=Date.now();if(_no
  }
  var onL=!!e.target.closest('#paperLetter'),onP=!!e.target.closest('#paperPoetry');
  if(!chosen){
-   if(onL){chosen=1;pL.classList.add('front');pP.classList.add('behind');var lt=document.querySelector('#letterText');lt.scrollTop=0;var hold=false;lt.addEventListener('pointerdown',function(){hold=true;});window.addEventListener('pointerup',function(){hold=false;});var sc=setInterval(function(){if(hold)return;if(lt.scrollTop+lt.clientHeight>=lt.scrollHeight-2){clearInterval(sc);pL.classList.add('ready');return;}lt.scrollTop+=0.45;},30);}
+   if(onL){chosen=1;pL.classList.add('front');pP.classList.add('behind');var lt=document.querySelector('#letterText');lt.scrollTop=0;var hold=false;lt.addEventListener('pointerdown',function(){hold=true;});lt.addEventListener('scroll',function(){if(lt.scrollTop+lt.clientHeight>=lt.scrollHeight-6){var sg=document.querySelector('#signature');if(sg)sg.classList.add('write');}});window.addEventListener('pointerup',function(){hold=false;});var sc=setInterval(function(){if(hold)return;if(lt.scrollTop+lt.clientHeight>=lt.scrollHeight-2){clearInterval(sc);pL.classList.add('ready');var sg=document.querySelector('#signature');if(sg)sg.classList.add('write');return;}lt.scrollTop+=0.45;},30);}
    else if(onP){chosen=2;pP.classList.add('front');pL.classList.add('behind');}
    return;
  }
@@ -1409,7 +1410,7 @@ var _busy=0;cine.addEventListener('click',function(e){var _now=Date.now();if(_no
    gone=true;pL.classList.add('fall');pP.classList.add('fall');
    var sent=document.querySelector('#seaSentence');
    setTimeout(function(){
-     cine.classList.add('gone');cine.style.display='none';document.querySelector('#seaSentence').classList.add('reveal');
+     cine.classList.add('gone');cine.style.display='none';document.querySelector('#seaSentence').classList.add('reveal');var rb=document.querySelector('#replayBtn');if(rb)rb.style.display='block';
      sent.innerHTML='بحبك قدّ البحر وسمكاته'.split('').map(function(c){return '<span>'+c+'</span>';}).join('');
      sent.classList.add('show');
      sent.querySelectorAll('span').forEach(function(s,i){setTimeout(function(){s.classList.add('on');},i*90);});
@@ -1419,12 +1420,15 @@ var _busy=0;cine.addEventListener('click',function(e){var _now=Date.now();if(_no
 })();
 </script><script>
 (function(){var s=document.querySelector('#seaSentence'),n=0;if(!s)return;s.style.pointerEvents='auto';s.addEventListener('click',function(){n++;if(n<3)return;n=0;for(var i=0;i<14;i++){var p=document.createElement('div');p.textContent='✿';p.style.cssText='position:fixed;left:'+(38+Math.random()*24)+'%;top:52%;color:#e8b96e;font-size:'+(10+Math.random()*10)+'px;pointer-events:none;z-index:60;transition:all 2.4s ease-out;opacity:.9';document.body.appendChild(p);requestAnimationFrame(function(el){return function(){el.style.transform='translate('+(Math.random()*160-80)+'px,'+(Math.random()*-180-40)+'px) rotate('+(Math.random()*260-130)+'deg)';el.style.opacity='0';};}(p));setTimeout(function(el){return function(){el.remove();};}(p),2500);}});})();
-</script><button id="replayBtn" style="position:fixed;right:14px;bottom:86px;z-index:70;background:rgba(20,16,12,.72);color:#e8dcc4;border:1px solid rgba(232,185,110,.45);border-radius:999px;padding:7px 13px;font-family:serif;font-size:12px;letter-spacing:1px">↺ replay</button>
+</script><button id="replayBtn" style="display:none;position:fixed;right:14px;bottom:86px;z-index:70;background:rgba(20,16,12,.72);color:#e8dcc4;border:1px solid rgba(232,185,110,.45);border-radius:999px;padding:7px 13px;font-family:serif;font-size:12px;letter-spacing:1px">↺ replay</button>
 <script>
 document.querySelector('#replayBtn').addEventListener('click',function(){
  var cine=document.querySelector('#cine');cine.classList.remove('open','choosing','gone');cine.style.display='';
  document.querySelectorAll('.cinePaper').forEach(function(p){p.classList.remove('front','behind','fall','ready');});
  document.querySelector('#seaSentence').classList.remove('reveal');
+ if(window.__resetCine)window.__resetCine();
+ var lt=document.querySelector('#letterText');if(lt)lt.scrollTop=0;
+ this.style.display='none';
 });
 </script></body>
 </html>
