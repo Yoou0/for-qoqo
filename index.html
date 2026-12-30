@@ -675,6 +675,9 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 /* v136 signature */
 #signature{font-family:'Playfair Display',serif;font-style:italic;font-size:11cqw;color:#241505;margin-top:10px;clip-path:inset(0 100% 0 0);animation:signWrite 2.2s ease forwards}
 @keyframes signWrite{to{clip-path:inset(0 0 0 0)}}
+/* v137 paper physics */
+.cinePaper.front{animation:paperSway 6s ease-in-out infinite!important}
+@keyframes paperSway{0%,100%{transform:translate(-50%,-50%) rotate(-.6deg)}50%{transform:translate(-50%,-51%) rotate(.6deg)}}
 </style>
 </head>
 <body>
