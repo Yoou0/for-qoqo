@@ -731,10 +731,10 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 .cinePaper.front{width:min(48vw,187px) !important;opacity:.9 !important}
 .cinePaper.behind{opacity:.9 !important;transform:translate(-18%,-46%) rotate(4deg) scale(.82) !important}
 .cinePaper.fall{animation:paperFall 2.6s cubic-bezier(.45,.02,.7,1) both !important;z-index:40 !important;pointer-events:none !important}
-.cinePaper{opacity:.9}
 .cinePaper.front{width:min(48vw,187px) !important;opacity:.9 !important}
 .cinePaper.behind{width:min(38vw,148px) !important;opacity:.9 !important;transform:translate(-15%,-46%) rotate(5deg) !important}
 .cinePaper.fall{animation:paperFall 2.6s cubic-bezier(.45,.02,.7,1) both !important}
+#cine:not(.choosing) .cinePaper{opacity:0 !important;pointer-events:none !important}
 </style>
 </head>
 <body>
