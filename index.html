@@ -735,6 +735,9 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 .cinePaper.behind{width:min(38vw,148px) !important;opacity:.9 !important;transform:translate(-15%,-46%) rotate(5deg) !important}
 .cinePaper.fall{animation:paperFall 2.6s cubic-bezier(.45,.02,.7,1) both !important}
 #cine:not(.choosing) .cinePaper{opacity:0 !important;pointer-events:none !important}
+.cinePaper.behind{transform:translate(-8%,-46%) rotate(6deg) scale(.8) !important;opacity:.9 !important}
+.cinePaper.front.fall,.cinePaper.fall{animation:paperFall 2.6s cubic-bezier(.45,.02,.7,1) both !important}
+@keyframes paperFall{0%{transform:translate(-50%,-50%) rotate(0) scale(1);opacity:.9}100%{transform:translate(-50%,115dvh) rotate(4deg) scale(.12);opacity:0}}
 </style>
 </head>
 <body>
