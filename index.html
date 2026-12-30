@@ -716,6 +716,14 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 #cineSentence{opacity:0 !important;visibility:visible !important}
 #cineSentence.reveal{opacity:.7 !important}
 #seaSentence{opacity:.7 !important;visibility:visible !important}
+#cine{position:absolute;left:50%;top:54%;width:min(30%,118px);aspect-ratio:900/602;transform:translate(-50%,-50%);perspective:1100px;overflow:visible;z-index:20}
+#cine.open #cineSealL{transform:translate(-95%,95%) rotate(-46deg) scale(.6);opacity:0}
+#cine.open #cineSealR{transform:translate(95%,105%) rotate(50deg) scale(.6);opacity:0}
+#cine.open #cineFlap{transform:rotateX(178deg)}
+#cine.choosing #paperLetter{animation:letterRise 2.5s cubic-bezier(.22,.75,.2,1) .9s both,paperFloat 5.5s ease-in-out 3.5s infinite}
+#cine.choosing #paperPoetry{animation:poemRise 2.5s cubic-bezier(.22,.75,.2,1) 1.15s both,paperFloat 5s ease-in-out 3.8s infinite}
+@keyframes letterRise{0%{transform:translate(-50%,-18%) scale(.24);opacity:0}20%{opacity:1}65%{transform:translate(-58%,-58%) scale(.72) rotate(-3deg);opacity:1}100%{transform:translate(-82%,-50%) scale(1) rotate(-6deg);opacity:1}}
+@keyframes poemRise{0%{transform:translate(-50%,-18%) scale(.24);opacity:0}20%{opacity:1}65%{transform:translate(-42%,-58%) scale(.72) rotate(3deg);opacity:1}100%{transform:translate(-18%,-50%) scale(1) rotate(6deg);opacity:1}}
 </style>
 </head>
 <body>
