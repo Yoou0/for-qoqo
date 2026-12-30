@@ -687,6 +687,31 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 /* v140 text boundaries date */
 #paperLetter{padding:16% 17% 46% 36%}
 #letterDate{margin-left:0}
+/* v141: phase8 emergence + phase9/10 signature/ink/depth */
+#signature{font-family:'Great Vibes',cursive;font-style:normal;font-size:9cqw;font-weight:400;letter-spacing:0;position:relative;display:inline-block}
+#signature::after{content:'';position:absolute;left:8%;right:-14%;bottom:6%;height:1.5px;border-radius:2px;background:linear-gradient(90deg,transparent,#241505 30%,#241505);transform:scaleX(0);transform-origin:left;opacity:.75}
+#signature.write::after{transition:transform .7s ease 1.7s;transform:scaleX(1)}
+#letterText{text-shadow:0 0 .35px rgba(36,21,5,.55)}
+.cinePaper.front{filter:drop-shadow(0 26px 38px rgba(0,0,0,.62))}
+#paperPoetry.emerge{animation:poetryEmerge 2.6s cubic-bezier(.3,.7,.25,1) both!important;z-index:31}
+@keyframes poetryEmerge{
+ 0%{transform:translate(-16%,-50%) rotate(7deg) scale(.72);z-index:29}
+ 38%{transform:translate(24%,-52%) rotate(9deg) scale(.78);z-index:29}
+ 62%{transform:translate(10%,-51%) rotate(4deg) scale(.92);z-index:32}
+ 100%{transform:translate(-50%,-50%) rotate(-.6deg) scale(1);z-index:32}
+}
+#paperLetter.forward{animation:letterForward 1.8s cubic-bezier(.3,.7,.25,1) both,paperSway 6s ease-in-out 1.8s infinite!important}
+@keyframes letterForward{
+ 0%{transform:translate(-82%,-50%) rotate(-7deg) scale(.72) rotateX(4deg)}
+ 100%{transform:translate(-50%,-50%) rotate(-.6deg) scale(1) rotateX(0)}
+}
+.cinePaper.fall{animation:paperFall 2.6s cubic-bezier(.45,.02,.7,1) both!important}
+@keyframes paperFall{
+ 0%{transform:translate(-50%,-50%) rotate(-.6deg) scale(1);opacity:1}
+ 35%{transform:translate(-44%,-8dvh) rotate(4deg) scale(.72);opacity:.95}
+ 70%{transform:translate(-56%,42dvh) rotate(-5deg) scale(.38);opacity:.6}
+ 100%{transform:translate(-48%,112dvh) rotate(3deg) scale(.12);opacity:0}
+}
 </style>
 </head>
 <body>
@@ -1404,8 +1429,8 @@ var _busy=0;cine.addEventListener('click',function(e){var _now=Date.now();if(_no
  }
  var onL=!!e.target.closest('#paperLetter'),onP=!!e.target.closest('#paperPoetry');
  if(!chosen){
-   if(onL){chosen=1;pL.classList.add('front');pP.classList.add('behind');var lt=document.querySelector('#letterText');lt.scrollTop=0;var hold=false;lt.addEventListener('pointerdown',function(){hold=true;});lt.addEventListener('scroll',function(){if(lt.scrollTop+lt.clientHeight>=lt.scrollHeight-6){var sg=document.querySelector('#signature');if(sg)sg.classList.add('write');}});window.addEventListener('pointerup',function(){hold=false;});var sc=setInterval(function(){if(hold)return;if(lt.scrollTop+lt.clientHeight>=lt.scrollHeight-2){clearInterval(sc);pL.classList.add('ready');var sg=document.querySelector('#signature');if(sg)sg.classList.add('write');return;}lt.scrollTop+=0.45;},30);}
-   else if(onP){chosen=2;pP.classList.add('front');pL.classList.add('behind');}
+   if(onL){chosen=1;pL.classList.add('front','forward');pP.classList.add('behind');var lt=document.querySelector('#letterText');lt.scrollTop=0;var hold=false;lt.addEventListener('pointerdown',function(){hold=true;});lt.addEventListener('scroll',function(){if(lt.scrollTop+lt.clientHeight>=lt.scrollHeight-6){var sg=document.querySelector('#signature');if(sg)sg.classList.add('write');}});window.addEventListener('pointerup',function(){hold=false;});var sc=setInterval(function(){if(hold)return;if(lt.scrollTop+lt.clientHeight>=lt.scrollHeight-2){clearInterval(sc);pL.classList.add('ready');var sg=document.querySelector('#signature');if(sg)sg.classList.add('write');return;}lt.scrollTop+=0.45;},30);}
+   else if(onP){chosen=2;pP.classList.add('front','emerge');pL.classList.add('behind');}
    return;
  }
  if(!firstDone&&(onL||onP)){
@@ -1432,7 +1457,7 @@ var _busy=0;cine.addEventListener('click',function(e){var _now=Date.now();if(_no
 <script>
 document.querySelector('#replayBtn').addEventListener('click',function(){
  var cine=document.querySelector('#cine');cine.classList.remove('open','choosing','gone');cine.style.display='';
- document.querySelectorAll('.cinePaper').forEach(function(p){p.classList.remove('front','behind','fall','ready');});
+ document.querySelectorAll('.cinePaper').forEach(function(p){p.classList.remove('front','behind','fall','ready','emerge','forward');});
  document.querySelector('#seaSentence').classList.remove('reveal');
  if(window.__resetCine)window.__resetCine();
  var lt=document.querySelector('#letterText');if(lt)lt.scrollTop=0;
