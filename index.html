@@ -546,7 +546,7 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 /* v114 cinematic real selectors */
 /* v115 storyboard final composition smaller */
 /* cinematic vintage letter reveal */
-#cine{position:absolute;left:50%;top:54%;width:min(46%,175px);aspect-ratio:900/602;transform:translate(-50%,-50%);perspective:1000px;cursor:pointer;z-index:20;filter:drop-shadow(0 18px 30px rgba(0,0,0,.65));animation:cineIn 1.2s ease both}
+#cine{position:absolute;left:50%;top:54%;width:min(46%,175px);aspect-ratio:900/602;transform:translate(-50%,-50%);perspective:1000px;cursor:pointer;z-index:20;filter:drop-shadow(0 18px 30px rgba(0,0,0,.65));}
 @keyframes cineIn{from{transform:translate(-50%,-50%) scale(.92);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
 #cine>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:5px}
 #cineEnvBack{z-index:1;filter:brightness(1.22) saturate(1.12)}
@@ -601,7 +601,7 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 #cine.choosing #paperLetter{animation:riseL 4s cubic-bezier(.3,.7,.25,1) 2.6s both,floaty 5.6s ease-in-out 6.8s infinite}
 #cine.choosing #paperPoetry{animation:riseR 4s cubic-bezier(.3,.7,.25,1) 3.2s both,floaty 5s ease-in-out 7.4s infinite}
 /* v125 */
-#cine{width:min(34%,132px)}
+
 .cinePaper.fall{filter:none!important}
 @keyframes riseL{0%{transform:translate(-50%,-78%) scale(.26) rotate(0);opacity:0}16%{opacity:1}52%{transform:translate(-60%,-84%) scale(.66) rotate(-3deg);opacity:1}100%{transform:translate(-82%,-50%) rotate(-6deg);opacity:1}}
 @keyframes riseR{0%{transform:translate(-50%,-78%) scale(.26) rotate(0);opacity:0}16%{opacity:1}52%{transform:translate(-40%,-84%) scale(.66) rotate(3deg);opacity:1}100%{transform:translate(-18%,-50%) rotate(6deg);opacity:1}}
