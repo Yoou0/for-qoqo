@@ -1423,7 +1423,7 @@ for(var i=0;i<260;i++){var t=Math.random()*Math.PI*2;
 // show heart after letter typed: watch letterText
 var lt=document.querySelector('#letterText');
 if(lt){new MutationObserver(function(){
- if(lt.textContent.length>=28&&dh&&!window.__heartDone)setTimeout(function(){if(!window.__heartDone)dh.classList.add('show');},900);
+ if(lt.textContent.length>=28&&dh&&!window.__heartDone)setTimeout(function(){if(!window.__heartDone)dh.classList.add('show');},2700);
 }).observe(lt,{childList:true,characterData:true,subtree:true});}
 // fish follow touch
 var koiSec=document.querySelector('#oceanPage');
@@ -1470,7 +1470,7 @@ var _busy=0;cine.addEventListener('click',function(e){var _now=Date.now();if(_no
      sent.innerHTML='بحبك قدّ البحر وسمكاته'.split('').map(function(c){return '<span>'+c+'</span>';}).join('');
      sent.classList.add('show');
      sent.querySelectorAll('span').forEach(function(s,i){setTimeout(function(){s.classList.add('on');},i*90);});
-   },900);
+   },2700);
  }
 },true);
 })();
