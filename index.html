@@ -672,6 +672,9 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 /* v133 phase2 micro interactions */
 #cine:active{transform:translate(-50%,-50%) scale(.985)}
 .cinePaper:active{filter:drop-shadow(0 12px 22px rgba(0,0,0,.5)) brightness(1.03)}
+/* v136 signature */
+#signature{font-family:'Playfair Display',serif;font-style:italic;font-size:11cqw;color:#241505;margin-top:10px;clip-path:inset(0 100% 0 0);animation:signWrite 2.2s ease forwards}
+@keyframes signWrite{to{clip-path:inset(0 0 0 0)}}
 </style>
 </head>
 <body>
@@ -1380,7 +1383,7 @@ var _busy=0;cine.addEventListener('click',function(e){var _now=Date.now();if(_no
  if(e.target.closest('#songPill'))return;
  if(!cine.classList.contains('open')){
    cine.classList.add('open','choosing');
-   document.querySelector('#letterText').innerHTML=LETTER_TEXT.split('_________________________________').join('<div style="height:4px"></div>')+'<div id="letterDate">1 / 1 / 2027</div>';
+   document.querySelector('#letterText').innerHTML=LETTER_TEXT.split('_________________________________').join('<div style="height:4px"></div>')+'<div id="signature">Yoou</div><div id="letterDate">1 / 1 / 2027</div>';
    document.querySelector('#poemText').textContent=POEM_TEXT;var _s=document.querySelector('#seaSentence');_s.innerHTML='بحبك قدّ البحر وسمكاته'.split('').map(function(c){return '<span class="on">'+c+'</span>';}).join('');_s.classList.add('show');
    if(navigator.vibrate)navigator.vibrate([18,40,26]);
    try{var AC=window.AudioContext||window.webkitAudioContext,ac=new AC(),buf=ac.createBuffer(1,ac.sampleRate*1.4,ac.sampleRate),d=buf.getChannelData(0);for(var i=0;i<d.length;i++){d[i]=(Math.random()*2-1)*(1-i/d.length)*.5;}var src=ac.createBufferSource();src.buffer=buf;var f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=1800;var g=ac.createGain();g.gain.value=.16;src.connect(f);f.connect(g);g.connect(ac.destination);src.start();}catch(e){}
