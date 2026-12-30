@@ -705,7 +705,6 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 #cine{width:118px !important;height:79px !important;transform:translate(-50%,-50%) !important}
 #cine{animation:envFloat 6s ease-in-out infinite !important}
 @keyframes envFloat{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,-53%)}}
-#cine:active,#cine.open,#cine.choosing{transform:translate(-50%,-50%) !important}
 #cineEnvBack,#cineEnvFront{width:118px !important;height:79px !important;object-fit:cover !important}
 #cineFlap{left:0 !important;right:0 !important;width:118px !important;overflow:hidden !important}
 #letterText p{margin:0 !important}
@@ -719,7 +718,6 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 #letterDate{font-size:5.5cqw !important;text-shadow:none !important;opacity:1 !important}
 #signature{display:block !important;text-align:center !important;margin-left:32% !important;margin-right:auto !important;font-size:7cqw !important;width:fit-content}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
-#cine:active{transform:translate(-50%,-50%) !important}
 #cineSealL,#cineSealR{left:38% !important;top:34% !important;width:24% !important}
 #cine.open,#cine.choosing{animation:none !important;transform:translate(-50%,-50%) !important}
 </style>
@@ -1426,39 +1424,74 @@ if(koiSec){function move(e){var t=e.touches?e.touches[0]:e;
 var _ss=document.querySelector('#seaSentence');if(_ss&&!_ss.innerHTML){_ss.innerHTML='بحبك قدّ البحر وسمكاته'.split('').map(function(c){return '<span class="on">'+c+'</span>';}).join('');_ss.classList.add('show');}var cine=document.querySelector('#cine'),page=document.querySelector('#oceanPage');
 var pL=document.querySelector('#paperLetter'),pP=document.querySelector('#paperPoetry');
 var chosen=0,firstDone=false,gone=false;window.__resetCine=function(){chosen=0;firstDone=false;gone=false;};
-var _busy=0;cine.addEventListener('click',function(e){var _now=Date.now();if(_now-_busy<650)return;_busy=_now;
+var _busy=0;
+function fillLetters(){
+ document.querySelector('#letterText').innerHTML=LETTER_TEXT.split('_________________________________').join('<div style="height:4px"></div>')+'<div id="signature">Yoou</div><div id="letterDate">1/1/2027</div>';
+ document.querySelector('#poemText').textContent=POEM_TEXT;
+ var s=document.querySelector('#seaSentence');
+ s.innerHTML='بحبك قدّ البحر وسمكاته'.split('').map(function(c){return '<span class="on">'+c+'</span>';}).join('');
+ s.classList.add('show');
+}
+function paperSound(){
+ try{var AC=window.AudioContext||window.webkitAudioContext,ac=new AC(),buf=ac.createBuffer(1,ac.sampleRate*1.4,ac.sampleRate),d=buf.getChannelData(0);
+ for(var i=0;i<d.length;i++){d[i]=(Math.random()*2-1)*(1-i/d.length)*.5;}
+ var src=ac.createBufferSource();src.buffer=buf;
+ var f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=1800;
+ var g=ac.createGain();g.gain.value=.16;
+ src.connect(f);f.connect(g);g.connect(ac.destination);src.start();}catch(e){}
+}
+function openEnvelope(){
+ cine.classList.add('open','choosing');
+ fillLetters();
+ if(navigator.vibrate)navigator.vibrate([18,40,26]);
+ paperSound();
+}
+function signWhenAtBottom(lt){
+ if(lt.scrollTop+lt.clientHeight>=lt.scrollHeight-40){
+  var sg=document.querySelector('#signature');if(sg)sg.classList.add('write');
+ }
+}
+function startLetterScroll(){
+ var lt=document.querySelector('#letterText');lt.scrollTop=0;
+ var hold=false;
+ lt.addEventListener('pointerdown',function(){hold=true;});
+ lt.addEventListener('scroll',function(){signWhenAtBottom(lt);});
+ window.addEventListener('pointerup',function(){hold=false;});
+ var sc=setInterval(function(){
+  if(hold)return;
+  if(lt.scrollTop+lt.clientHeight>=lt.scrollHeight-2){
+   clearInterval(sc);pL.classList.add('ready');signWhenAtBottom(lt);return;
+  }
+  lt.scrollTop+=0.45;
+ },30);
+}
+function chooseFirst(onL,onP){
+ if(onL){chosen=1;pL.classList.add('front','forward');pP.classList.add('behind');startLetterScroll();}
+ else if(onP){chosen=2;pP.classList.add('front','emerge');pL.classList.add('behind');}
+}
+function dropFirst(){
+ firstDone=true;
+ if(chosen===1){pL.classList.add('fall');pP.classList.remove('behind');pP.classList.add('front');}
+ else{pP.classList.add('fall');pL.classList.remove('behind');pL.classList.add('front');startLetterScroll();}
+}
+function dropLast(){
+ gone=true;pL.classList.add('fall');pP.classList.add('fall');
+ var sent=document.querySelector('#seaSentence');
+ setTimeout(function(){
+  cine.classList.add('gone');cine.style.display='none';sent.classList.add('reveal');
+  sent.innerHTML='بحبك قدّ البحر وسمكاته'.split('').map(function(c){return '<span>'+c+'</span>';}).join('');
+  sent.classList.add('show');
+  sent.querySelectorAll('span').forEach(function(s,i){setTimeout(function(){s.classList.add('on');},i*90);});
+ },2700);
+}
+cine.addEventListener('click',function(e){
+ var now=Date.now();if(now-_busy<650)return;_busy=now;
  if(e.target.closest('#songPill'))return;
- if(!cine.classList.contains('open')){
-   cine.classList.add('open','choosing');
-   document.querySelector('#letterText').innerHTML=LETTER_TEXT.split('_________________________________').join('<div style="height:4px"></div>')+'<div id="signature">Yoou</div><div id="letterDate">1/1/2027</div>';
-   document.querySelector('#poemText').textContent=POEM_TEXT;var _s=document.querySelector('#seaSentence');_s.innerHTML='بحبك قدّ البحر وسمكاته'.split('').map(function(c){return '<span class="on">'+c+'</span>';}).join('');_s.classList.add('show');
-   if(navigator.vibrate)navigator.vibrate([18,40,26]);
-   try{var AC=window.AudioContext||window.webkitAudioContext,ac=new AC(),buf=ac.createBuffer(1,ac.sampleRate*1.4,ac.sampleRate),d=buf.getChannelData(0);for(var i=0;i<d.length;i++){d[i]=(Math.random()*2-1)*(1-i/d.length)*.5;}var src=ac.createBufferSource();src.buffer=buf;var f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=1800;var g=ac.createGain();g.gain.value=.16;src.connect(f);f.connect(g);g.connect(ac.destination);src.start();}catch(e){}
-   
-   return;
- }
+ if(!cine.classList.contains('open')){openEnvelope();return;}
  var onL=!!e.target.closest('#paperLetter'),onP=!!e.target.closest('#paperPoetry');
- if(!chosen){
-   if(onL){chosen=1;pL.classList.add('front','forward');pP.classList.add('behind');var lt=document.querySelector('#letterText');lt.scrollTop=0;var hold=false;lt.addEventListener('pointerdown',function(){hold=true;});lt.addEventListener('scroll',function(){if(lt.scrollTop+lt.clientHeight>=lt.scrollHeight-40){var sg=document.querySelector('#signature');if(sg)sg.classList.add('write');}});window.addEventListener('pointerup',function(){hold=false;});var sc=setInterval(function(){if(hold)return;if(lt.scrollTop+lt.clientHeight>=lt.scrollHeight-2){clearInterval(sc);pL.classList.add('ready');var sg=document.querySelector('#signature');if(sg)sg.classList.add('write');return;}lt.scrollTop+=0.45;},30);}
-   else if(onP){chosen=2;pP.classList.add('front','emerge');pL.classList.add('behind');}
-   return;
- }
- if(!firstDone&&(onL||onP)){
-   firstDone=true;
-   if(chosen===1){pL.classList.add('fall');pP.classList.remove('behind');pP.classList.add('front');}
-   else{pP.classList.add('fall');pL.classList.remove('behind');pL.classList.add('front');var lt2=document.querySelector('#letterText');lt2.scrollTop=0;var hold2=false;lt2.addEventListener('pointerdown',function(){hold2=true;});lt2.addEventListener('scroll',function(){if(lt2.scrollTop+lt2.clientHeight>=lt2.scrollHeight-40){var sg=document.querySelector('#signature');if(sg)sg.classList.add('write');}});window.addEventListener('pointerup',function(){hold2=false;});var sc2=setInterval(function(){if(hold2)return;if(lt2.scrollTop+lt2.clientHeight>=lt2.scrollHeight-2){clearInterval(sc2);pL.classList.add('ready');var sg=document.querySelector('#signature');if(sg)sg.classList.add('write');return;}lt2.scrollTop+=0.45;},30);}
-   return;
- }
- if(firstDone&&!gone&&(onL||onP)){
-   gone=true;pL.classList.add('fall');pP.classList.add('fall');
-   var sent=document.querySelector('#seaSentence');
-   setTimeout(function(){
-     cine.classList.add('gone');cine.style.display='none';document.querySelector('#seaSentence').classList.add('reveal');
-     sent.innerHTML='بحبك قدّ البحر وسمكاته'.split('').map(function(c){return '<span>'+c+'</span>';}).join('');
-     sent.classList.add('show');
-     sent.querySelectorAll('span').forEach(function(s,i){setTimeout(function(){s.classList.add('on');},i*90);});
-   },2700);
- }
+ if(!chosen){chooseFirst(onL,onP);return;}
+ if(!firstDone&&(onL||onP)){dropFirst();return;}
+ if(firstDone&&!gone&&(onL||onP)){dropLast();}
 },true);
 })();
 </script><script>
