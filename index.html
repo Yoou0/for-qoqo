@@ -724,6 +724,12 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 #poemText{width:64% !important;margin-left:auto !important;margin-top:18% !important;font-size:5.6cqw !important;line-height:2.5 !important;text-align:center !important;color:#2b1a08 !important}
 #poemText::before{content:'❧ ✿ ❧';display:block;color:#b8862b;font-size:8cqw;line-height:1.6;margin-bottom:6%}
 #poemText::after{content:'❧ ✿ ❧';display:block;color:#b8862b;font-size:8cqw;line-height:1.6;margin-top:6%}
+
+.poemLine{display:block;white-space:nowrap}
+.pl0{transform:translateX(6%)}
+.pl1{transform:translateX(-4%)}
+.pl2{transform:translateX(8%)}
+.pl3{transform:translateX(-6%)}
 </style>
 </head>
 <body>
@@ -1431,7 +1437,7 @@ var chosen=0,firstDone=false,gone=false;window.__resetCine=function(){chosen=0;f
 var _busy=0;
 function fillLetters(){
  document.querySelector('#letterText').innerHTML=LETTER_TEXT.split('_________________________________').join('<div style="height:4px"></div>')+'<div id="signature">Yoou</div><div id="letterDate">1/1/2027</div>';
- document.querySelector('#poemText').textContent=POEM_TEXT;
+ document.querySelector('#poemText').innerHTML=POEM_TEXT.split('\n').map(function(l,i){return '<span class="poemLine pl'+i+'">'+l+'</span>';}).join('');
  var s=document.querySelector('#seaSentence');
  s.innerHTML='بحبك قدّ البحر وسمكاته'.split('').map(function(c){return '<span class="on">'+c+'</span>';}).join('');
  s.classList.add('show');
