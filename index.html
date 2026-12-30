@@ -1411,5 +1411,7 @@ var _busy=0;cine.addEventListener('click',function(e){var _now=Date.now();if(_no
  }
 },true);
 })();
+</script><script>
+(function(){var s=document.querySelector('#seaSentence'),n=0;if(!s)return;s.style.pointerEvents='auto';s.addEventListener('click',function(){n++;if(n<3)return;n=0;for(var i=0;i<14;i++){var p=document.createElement('div');p.textContent='✿';p.style.cssText='position:fixed;left:'+(38+Math.random()*24)+'%;top:52%;color:#e8b96e;font-size:'+(10+Math.random()*10)+'px;pointer-events:none;z-index:60;transition:all 2.4s ease-out;opacity:.9';document.body.appendChild(p);requestAnimationFrame(function(el){return function(){el.style.transform='translate('+(Math.random()*160-80)+'px,'+(Math.random()*-180-40)+'px) rotate('+(Math.random()*260-130)+'deg)';el.style.opacity='0';};}(p));setTimeout(function(el){return function(){el.remove();};}(p),2500);}});})();
 </script></body>
 </html>
