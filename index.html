@@ -1432,7 +1432,7 @@ var _busy=0;cine.addEventListener('click',function(e){var _now=Date.now();if(_no
  }
  var onL=!!e.target.closest('#paperLetter'),onP=!!e.target.closest('#paperPoetry');
  if(!chosen){
-   if(onL){chosen=1;pL.classList.add('front','forward');pP.classList.add('behind');var lt=document.querySelector('#letterText');lt.scrollTop=0;var hold=false;lt.addEventListener('pointerdown',function(){hold=true;});lt.addEventListener('scroll',function(){if(lt.scrollTop+lt.clientHeight>=lt.scrollHeight-6){var sg=document.querySelector('#signature');if(sg)sg.classList.add('write');}});window.addEventListener('pointerup',function(){hold=false;});var sc=setInterval(function(){if(hold)return;if(lt.scrollTop+lt.clientHeight>=lt.scrollHeight-2){clearInterval(sc);pL.classList.add('ready');var sg=document.querySelector('#signature');if(sg)sg.classList.add('write');return;}lt.scrollTop+=0.45;},30);}
+   if(onL){chosen=1;pL.classList.add('front','forward');pP.classList.add('behind');var lt=document.querySelector('#letterText');lt.scrollTop=0;var hold=false;lt.addEventListener('pointerdown',function(){hold=true;});lt.addEventListener('scroll',function(){if(lt.scrollTop+lt.clientHeight>=lt.scrollHeight-40){var sg=document.querySelector('#signature');if(sg)sg.classList.add('write');}});window.addEventListener('pointerup',function(){hold=false;});var sc=setInterval(function(){if(hold)return;if(lt.scrollTop+lt.clientHeight>=lt.scrollHeight-2){clearInterval(sc);pL.classList.add('ready');var sg=document.querySelector('#signature');if(sg)sg.classList.add('write');return;}lt.scrollTop+=0.45;},30);}
    else if(onP){chosen=2;pP.classList.add('front','emerge');pL.classList.add('behind');}
    return;
  }
