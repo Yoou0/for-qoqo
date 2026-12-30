@@ -654,6 +654,9 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 #letterText{font-size:7.4cqw}
 #seaSentence{opacity:.7!important;visibility:visible!important;z-index:4}
 #seaSentence span{opacity:1!important}
+/* v129 sentence hidden until papers gone */
+#seaSentence{opacity:0!important;transition:opacity 1.2s ease}
+#seaSentence.reveal{opacity:.7!important}
 </style>
 </head>
 <body>
@@ -1385,7 +1388,7 @@ cine.addEventListener('click',function(e){
    gone=true;pL.classList.add('fall');pP.classList.add('fall');
    var sent=document.querySelector('#seaSentence');
    setTimeout(function(){
-     cine.classList.add('gone');cine.style.display='none';
+     cine.classList.add('gone');cine.style.display='none';document.querySelector('#seaSentence').classList.add('reveal');
      sent.innerHTML='بحبك قدّ البحر وسمكاته'.split('').map(function(c){return '<span>'+c+'</span>';}).join('');
      sent.classList.add('show');
      sent.querySelectorAll('span').forEach(function(s,i){setTimeout(function(){s.classList.add('on');},i*90);});
