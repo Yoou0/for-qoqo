@@ -717,8 +717,6 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 #cineSentence.reveal{opacity:.7 !important}
 #seaSentence{opacity:.7 !important;visibility:visible !important}
 #cine{position:absolute;left:50%;top:54%;width:min(30%,118px);aspect-ratio:900/602;transform:translate(-50%,-50%);perspective:1100px;overflow:visible;z-index:20}
-#cine.open #cineSealL{transform:translate(-95%,95%) rotate(-46deg) scale(.6);opacity:0}
-#cine.open #cineSealR{transform:translate(95%,105%) rotate(50deg) scale(.6);opacity:0}
 #cine.open #cineFlap{transform:rotateX(178deg)}
 #cine.choosing #paperLetter{animation:letterRise 2.5s cubic-bezier(.22,.75,.2,1) .9s both,paperFloat 5.5s ease-in-out 3.5s infinite}
 #cine.choosing #paperPoetry{animation:poemRise 2.5s cubic-bezier(.22,.75,.2,1) 1.15s both,paperFloat 5s ease-in-out 3.8s infinite}
@@ -731,7 +729,6 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 .cinePaper.front{width:min(48vw,187px) !important;opacity:.9 !important}
 .cinePaper.behind{opacity:.9 !important;transform:translate(-18%,-46%) rotate(4deg) scale(.82) !important}
 .cinePaper.fall{animation:paperFall 2.6s cubic-bezier(.45,.02,.7,1) both !important;z-index:40 !important;pointer-events:none !important}
-.cinePaper.front{width:min(48vw,187px) !important;opacity:.9 !important}
 .cinePaper.behind{width:min(38vw,148px) !important;opacity:.9 !important;transform:translate(-15%,-46%) rotate(5deg) !important}
 .cinePaper.fall{animation:paperFall 2.6s cubic-bezier(.45,.02,.7,1) both !important}
 #cine:not(.choosing) .cinePaper{opacity:0 !important;pointer-events:none !important}
