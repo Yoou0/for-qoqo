@@ -667,6 +667,8 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 #cine.open #cineFlap{transition-delay:1.7s,3.4s!important}
 #cine.choosing #paperLetter{animation-delay:3.1s,7.3s}
 #cine.choosing #paperPoetry{animation-delay:3.7s,7.9s}
+/* v132 phase1 reliability */
+.cinePaper,#cine{will-change:transform,opacity}
 </style>
 </head>
 <body>
@@ -1371,7 +1373,7 @@ if(koiSec){function move(e){var t=e.touches?e.touches[0]:e;
 var _ss=document.querySelector('#seaSentence');if(_ss&&!_ss.innerHTML){_ss.innerHTML='بحبك قدّ البحر وسمكاته'.split('').map(function(c){return '<span class="on">'+c+'</span>';}).join('');_ss.classList.add('show');}var cine=document.querySelector('#cine'),page=document.querySelector('#oceanPage');
 var pL=document.querySelector('#paperLetter'),pP=document.querySelector('#paperPoetry');
 var chosen=0,firstDone=false,gone=false;
-cine.addEventListener('click',function(e){
+var _busy=0;cine.addEventListener('click',function(e){var _now=Date.now();if(_now-_busy<650)return;_busy=_now;
  if(e.target.closest('#songPill'))return;
  if(!cine.classList.contains('open')){
    cine.classList.add('open','choosing');
