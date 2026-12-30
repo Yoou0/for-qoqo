@@ -671,7 +671,7 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 #paperLetter{padding:16% 17% 46% 36%}
 #letterDate{margin-left:0}
 /* v141: phase8 emergence + phase9/10 signature/ink/depth */
-#signature{font-family:'Great Vibes',cursive;font-style:normal;font-size:9cqw;font-weight:400;letter-spacing:0;position:relative;display:inline-block}
+#signature{font-family:'Great Vibes',cursive;font-style:normal;font-size:9cqw;font-weight:400;letter-spacing:0;position:relative;display:inline-block;clip-path:none;margin-top:6px}
 #signature::after{content:'';position:absolute;left:8%;right:-14%;bottom:6%;height:1.5px;border-radius:2px;background:linear-gradient(90deg,transparent,#241505 30%,#241505);transform:scaleX(0);transform-origin:left;opacity:.75}
 #signature.write::after{transition:transform .7s ease 1.7s;transform:scaleX(1)}
 #letterText{text-shadow:0 0 .35px rgba(36,21,5,.55)}
@@ -721,6 +721,7 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 #cine{width:min(30%,118px) !important;aspect-ratio:900/602 !important;height:auto !important}
 #cine{height:min(20vw,79px) !important;max-height:79px !important}
 .cinePaper.behind{display:none !important}
+#letterDate{margin-top:2px !important}
 </style>
 </head>
 <body>
