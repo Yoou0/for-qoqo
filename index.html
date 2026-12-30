@@ -715,6 +715,7 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 /* v142 sentence preloaded */
 #cineSentence{opacity:0 !important;visibility:visible !important}
 #cineSentence.reveal{opacity:.7 !important}
+#seaSentence{opacity:.7 !important;visibility:visible !important}
 </style>
 </head>
 <body>
@@ -1446,7 +1447,7 @@ var _busy=0;cine.addEventListener('click',function(e){var _now=Date.now();if(_no
    gone=true;pL.classList.add('fall');pP.classList.add('fall');
    var sent=document.querySelector('#seaSentence');
    setTimeout(function(){
-     cine.classList.add('gone');cine.style.display='none';document.querySelector('#seaSentence').classList.add('reveal');var rb=document.querySelector('#replayBtn');if(rb)rb.style.display='block';
+     cine.classList.add('gone');cine.style.display='none';document.querySelector('#seaSentence').classList.add('reveal');
      sent.innerHTML='بحبك قدّ البحر وسمكاته'.split('').map(function(c){return '<span>'+c+'</span>';}).join('');
      sent.classList.add('show');
      sent.querySelectorAll('span').forEach(function(s,i){setTimeout(function(){s.classList.add('on');},i*90);});
@@ -1456,15 +1457,6 @@ var _busy=0;cine.addEventListener('click',function(e){var _now=Date.now();if(_no
 })();
 </script><script>
 (function(){var s=document.querySelector('#seaSentence'),n=0;if(!s)return;s.style.pointerEvents='auto';s.addEventListener('click',function(){n++;if(n<3)return;n=0;for(var i=0;i<14;i++){var p=document.createElement('div');p.textContent='✿';p.style.cssText='position:fixed;left:'+(38+Math.random()*24)+'%;top:52%;color:#e8b96e;font-size:'+(10+Math.random()*10)+'px;pointer-events:none;z-index:60;transition:all 2.4s ease-out;opacity:.9';document.body.appendChild(p);requestAnimationFrame(function(el){return function(){el.style.transform='translate('+(Math.random()*160-80)+'px,'+(Math.random()*-180-40)+'px) rotate('+(Math.random()*260-130)+'deg)';el.style.opacity='0';};}(p));setTimeout(function(el){return function(){el.remove();};}(p),2500);}});})();
-</script><button id="replayBtn" style="display:none;position:fixed;right:14px;bottom:86px;z-index:70;background:rgba(20,16,12,.72);color:#e8dcc4;border:1px solid rgba(232,185,110,.45);border-radius:999px;padding:7px 13px;font-family:serif;font-size:12px;letter-spacing:1px">↺ replay</button>
-<script>
-document.querySelector('#replayBtn').addEventListener('click',function(){
- var cine=document.querySelector('#cine');cine.classList.remove('open','choosing','gone');cine.style.display='';
- document.querySelectorAll('.cinePaper').forEach(function(p){p.classList.remove('front','behind','fall','ready','emerge','forward');});
- document.querySelector('#seaSentence').classList.remove('reveal');
- if(window.__resetCine)window.__resetCine();
- var lt=document.querySelector('#letterText');if(lt)lt.scrollTop=0;
- this.style.display='none';
-});
-</script></body>
+</script>
+</body>
 </html>
