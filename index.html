@@ -662,6 +662,11 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 .cinePaper{transition:width 1.1s cubic-bezier(.3,.8,.25,1),transform 1.1s cubic-bezier(.3,.8,.25,1),opacity 1.1s ease}
 .cinePaper.fall{z-index:40!important;transform:translate(-50%,110dvh) rotate(-6deg) scale(.12)!important;opacity:0!important;transition:transform 2.6s cubic-bezier(.45,.02,.7,1),opacity 2.6s ease-in!important;filter:none!important}
 #cineGlow{display:none!important}
+/* v131 sequence seal flap papers inside */
+#cine.open #cineSealL,#cine.open #cineSealR{transition-delay:.3s!important}
+#cine.open #cineFlap{transition-delay:1.7s,3.4s!important}
+#cine.choosing #paperLetter{animation-delay:3.1s,7.3s}
+#cine.choosing #paperPoetry{animation-delay:3.7s,7.9s}
 </style>
 </head>
 <body>
