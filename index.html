@@ -658,6 +658,9 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 #oysterMsg:not(.rtl){overflow:hidden}
 #letterScroll{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-width:none}
 #letterScroll::-webkit-scrollbar{display:none}
+
+#oysterMsg{width:min(69vw,288px)}
+#oysterMsg:not(.rtl){padding:49% 15% 30%}
 </style>
 </head>
 <body>
@@ -1361,7 +1364,7 @@ document.querySelector('#oceanPage').addEventListener('click',function(e){
  busy=true;
  oy.className=best.variant===0?'gold':'silver';window.__oysterVariant=best.variant;if(window.__buildOyster)window.__buildOyster();
  oy.style.transition='none';oy.style.left=(best.x+r.left)+'px';oy.style.top=(best.y+r.top)+'px';void oy.offsetWidth;oy.style.transition='';
- if(best.variant===1){msg.innerHTML=MSGS[1].split('\n').map(function(l){return '<span class="pl">'+l+'</span>'}).join('');}else{msg.innerHTML='<div id="letterScroll">'+MSGS[0].replace(/\n\n/g,'<br>')+'</div>';setTimeout(function(){var s=document.querySelector('#letterScroll');if(!s)return;var stop=false;s.addEventListener('touchstart',function(){stop=true},{passive:true});s.addEventListener('wheel',function(){stop=true},{passive:true});var t0=performance.now();function f(now){if(stop)return;var q=Math.min(1,(now-t0)/30000);s.scrollTop=(s.scrollHeight-s.clientHeight)*q;if(q<1)requestAnimationFrame(f);}requestAnimationFrame(f);},1600);}
+ if(best.variant===1){msg.innerHTML=MSGS[1].split('\n').map(function(l){return '<span class="pl">'+l+'</span>'}).join('');}else{msg.innerHTML='<div id="letterScroll">'+MSGS[0].replace(/\n\n/g,'<br>')+'</div>';setTimeout(function(){var s=document.querySelector('#letterScroll');if(!s)return;var stop=false;s.addEventListener('touchstart',function(){stop=true},{passive:true});s.addEventListener('wheel',function(){stop=true},{passive:true});var t0=performance.now();function f(now){if(stop)return;var q=Math.min(1,(now-t0)/40000);s.scrollTop=(s.scrollHeight-s.clientHeight)*q;if(q<1)requestAnimationFrame(f);}requestAnimationFrame(f);},1600);}
  msg.className=best.variant===1?'rtl':'';
  requestAnimationFrame(function(){oy.classList.add('show');});
  setTimeout(function(){oy.style.left='50%';oy.style.top='54%';oy.classList.add('open');if(window.__animateOyster)window.__animateOyster();stage=1;busy=false;},1300);
