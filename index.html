@@ -630,7 +630,7 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 #oyster.crack #pearlSvg{opacity:0;transform:scale(1.6);transform-origin:100px 88px}
 #oysterMsg{background:radial-gradient(ellipse at 50% 0%,#fff6e0,#f3e3c2 55%,#d9bd8a);border:1px solid rgba(184,134,43,.6);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.65),inset 0 0 40px rgba(255,255,255,.5)}
 
-#oyster{width:min(58vw,240px);height:auto}
+#oyster{width:min(94vw,440px);height:auto}
 #oysterImg{width:100%;display:block;border-radius:18px;mix-blend-mode:screen;filter:drop-shadow(0 18px 40px rgba(0,0,0,.7))}
 #oyster{transition:all 2.2s cubic-bezier(.25,.8,.25,1)}
 
@@ -672,8 +672,6 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 #fishGlow{position:fixed;width:180px;height:180px;border-radius:50%;pointer-events:none;z-index:40;opacity:0;transition:opacity 1.2s ease;transform:translate(-50%,-50%)}
 #fishGlow.on{opacity:.55}
 .pearlFrag{position:fixed;width:7px;height:7px;border-radius:50%;background:#fff6dd;box-shadow:0 0 12px #ffe9b0;z-index:47;pointer-events:none;transition:all 1s ease-out}
-#oyster.gold #oysterCanvas{transform:scaleX(1.12)}
-#oyster.silver #oysterCanvas{transform:scaleY(1.1)}
 
 #oysterMsg.show.inside{transform:translate(-50%,-72%) scale(.16) rotateX(18deg);transition:transform 2.2s cubic-bezier(.25,.8,.25,1),opacity 1s ease}
 #oysterMsg.show{transition:transform 2.2s cubic-bezier(.25,.8,.25,1),opacity 1s ease}
@@ -725,7 +723,7 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
   <!-- ocean envelope -->
   <section id="oceanPage" class="screen hidden">
     <canvas id="koiCanvas"></canvas>
-    <div id="seaSentence"></div><div id="fishGlow"></div><div id="oyster"><canvas id="oysterCanvas" width="420" height="340"></canvas></div><div id="oysterMsg"></div><div id="lyrics"><div id="lyricTop"></div><div id="lyricBottom"></div></div></section>
+    <div id="seaSentence"></div><div id="fishGlow"></div><div id="oyster"><canvas id="oysterCanvas" width="440" height="520"></canvas></div><div id="oysterMsg"></div><div id="lyrics"><div id="lyricTop"></div><div id="lyricBottom"></div></div></section>
 
   <!-- finale -->
   <section id="finale" class="screen hidden">
@@ -1375,13 +1373,13 @@ var MSGS=["as a new year begins I just wanna let u know how much u mean to me h
 document.querySelector('#oceanPage').addEventListener('click',function(e){
  if(busy)return;
  if(stage===1){busy=true;oy.classList.add('crack');for(var fi=0;fi<14;fi++){var fr=document.createElement('div');fr.className='pearlFrag';fr.style.left='50%';fr.style.top='54%';document.body.appendChild(fr);(function(el){requestAnimationFrame(function(){el.style.transform='translate('+(Math.random()*220-110)+'px,'+(Math.random()*180-90)+'px)';el.style.opacity='0';});setTimeout(function(){el.remove();},1100);})(fr);}if(window.__crackPearl)window.__crackPearl(function(){oy.classList.remove('crack');if(window.__showPaper3d)window.__showPaper3d();msg.classList.add('show','inside');msg.style.visibility='hidden';stage=2;busy=false;});return;}
- if(stage===2&&msg.classList.contains('inside')){busy=true;var myOp=++opId;activeOp=myOp;if(window.__emergePaper3d){window.__emergePaper3d(function(outcome){if(myOp!==activeOp)return;activeOp=++opId;if(outcome!=='success'){busy=false;msg.classList.remove('show','inside');msg.style.visibility='';oy.classList.remove('show','open','crack');stage=0;return;}msg.style.visibility='';msg.classList.remove('inside');oy.classList.remove('show','open');busy=false;if(window.__startLetterScroll)window.__startLetterScroll();if(usedFish[0]&&usedFish[1]){var ss2=document.querySelector('#seaSentence');if(ss2)ss2.classList.add('revealed');}},myOp,function(){return myOp===activeOp;});}else{busy=false;}return;} if(stage===2){if(usedFish[0]&&usedFish[1]){var ss=document.querySelector('#seaSentence');if(ss)ss.classList.add('revealed');}msg.classList.remove('show');stage=0;activeOp=++opId;return;}
+ if(stage===2&&msg.classList.contains('inside')){busy=true;var myOp=++opId;activeOp=myOp;if(window.__emergePaper3d){window.__emergePaper3d(function(outcome){if(myOp!==activeOp)return;activeOp=++opId;if(outcome!=='success'){busy=false;msg.classList.remove('show','inside');msg.style.visibility='';oy.classList.remove('show','open','crack');stage=0;return;}msg.style.transition='none';msg.style.visibility='';msg.classList.remove('inside');void msg.offsetWidth;msg.style.transition='';oy.classList.remove('show','open');busy=false;if(window.__startLetterScroll)window.__startLetterScroll();if(usedFish[0]&&usedFish[1]){var ss2=document.querySelector('#seaSentence');if(ss2)ss2.classList.add('revealed');}},myOp,function(){return myOp===activeOp;});}else{busy=false;}return;} if(stage===2){if(usedFish[0]&&usedFish[1]){var ss=document.querySelector('#seaSentence');if(ss)ss.classList.add('revealed');}msg.classList.remove('show');stage=0;activeOp=++opId;return;}
  var pos=window.__fishPos;if(!pos)return;
  var best=null,bd=1e9;
  var r=document.querySelector('#koiCanvas').getBoundingClientRect();pos.forEach(function(p){var d=Math.hypot(e.clientX-(p.x+r.left),e.clientY-(p.y+r.top));if(d<bd){bd=d;best=p;}});
  if(!best||bd>150)return;if(usedFish[best.variant])return;usedFish[best.variant]=1;activeOp=++opId;
  busy=true;
- oy.className=best.variant===0?'gold':'silver';window.__oysterVariant=best.variant;msg.className=best.variant===1?'rtl':'';if(window.__buildOyster)window.__buildOyster();
+ oy.className=best.variant===0?'gold':'silver';window.__oysterVariant=best.variant;msg.style.transition='none';msg.className=best.variant===1?'rtl':'';void msg.offsetWidth;if(window.__buildOyster)window.__buildOyster();msg.style.transition='';
  oy.style.transition='none';oy.style.left=(best.x+r.left)+'px';oy.style.top=(best.y+r.top)+'px';void oy.offsetWidth;oy.style.transition='';
  if(best.variant===1){msg.innerHTML=MSGS[1].split('\n').map(function(l){return '<span class="pl">'+l+'</span>'}).join('');}else{msg.innerHTML='<div id="letterScroll">'+MSGS[0].replace(/\n\n/g,'<br>')+'</div>';window.__startLetterScroll=function(){(function(){var s=document.querySelector('#letterScroll');if(!s)return;var stop=false;s.addEventListener('touchstart',function(){stop=true},{passive:true});s.addEventListener('wheel',function(){stop=true},{passive:true});s.addEventListener('pointerdown',function(){stop=true},{passive:true});var t0=performance.now();var q0=0;function f(now){if(stop)return;var q=Math.min(1,(now-t0)/80000);q0=q;s.scrollTop=(s.scrollHeight-s.clientHeight)*q;if(q<1)requestAnimationFrame(f);}requestAnimationFrame(f);})();};}
  requestAnimationFrame(function(){oy.classList.add('show');});
@@ -1403,9 +1401,9 @@ document.querySelector('#oceanPage').addEventListener('click',function(e){
 (function(){
 var cv=document.querySelector('#oysterCanvas');if(!cv||!window.THREE)return;
 var renderer=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
-renderer.setSize(420,340,false);renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+renderer.setSize(440,520,false);renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
 var scene=new THREE.Scene();
-var cam=new THREE.PerspectiveCamera(38,420/340,.1,100);cam.position.set(0,1.6,8.6);cam.lookAt(0,0,0);
+var cam=new THREE.PerspectiveCamera(38,440/520,.1,100);cam.position.set(0,2.6,13.9);cam.lookAt(0,0,0);
 scene.add(new THREE.AmbientLight(0x7788aa,.42));
 var key=new THREE.DirectionalLight(0xfff2dd,.85);key.position.set(-3,5,4);scene.add(key);
 var rim=new THREE.PointLight(0xffd9a0,.9,20);rim.position.set(3,1,3);scene.add(rim);
@@ -1435,19 +1433,19 @@ function build(gold){if(activeEmerge)settleEmerge(activeEmerge,'cancelled');if(p
  var outer=new THREE.MeshPhysicalMaterial({color:gold?0x9a6424:0x7488a3,metalness:.6,roughness:.45,clearcoat:.7,side:THREE.DoubleSide});
  var inner=new THREE.MeshPhysicalMaterial({color:gold?0xf2d8ae:0xd6e2f2,metalness:.35,roughness:.28,clearcoat:1,iridescence:.8,side:THREE.DoubleSide});
  bottom=new THREE.Mesh(shellGeo(gold?1:4),outer);bottom.rotation.x=Math.PI;bottom.position.y=-.15;
- var bottomIn=new THREE.Mesh(shellGeo(gold?1:4),inner);bottomIn.rotation.x=Math.PI;bottomIn.scale.set(.94,.9,.94);bottomIn.position.y=-.1;
- top=new THREE.Group();top.position.set(0,.05,-1.15);
- var topMesh=new THREE.Mesh(shellGeo(gold?2:5),outer);topMesh.position.z=1.15;top.add(topMesh);
- var topIn=new THREE.Mesh(shellGeo(gold?2:5),inner);topIn.scale.set(.94,.9,.94);topIn.position.set(0,-.05,1.15);top.add(topIn);
+ var bottomIn=new THREE.Mesh(shellGeo(gold?1:4),inner);bottomIn.rotation.x=Math.PI;bottomIn.scale.set(.94,.9,.94);bottomIn.position.y=-.15;
+ top=new THREE.Group();top.position.set(0,-.62,-1.14);
+ var topMesh=new THREE.Mesh(shellGeo(gold?2:5),outer);topMesh.position.set(0,.67,1.14);top.add(topMesh);
+ var topIn=new THREE.Mesh(shellGeo(gold?2:5),inner);topIn.scale.set(.94,.9,.94);topIn.position.set(0,.67,1.14);top.add(topIn);
  pearl=new THREE.Mesh(new THREE.SphereGeometry(.42,48,32),new THREE.MeshPhysicalMaterial({color:gold?0xfff0d6:0xf4f8ff,metalness:.15,roughness:.12,clearcoat:1,iridescence:1}));
  pearl.position.y=.05;
  paper3d=new THREE.Mesh(new THREE.PlaneGeometry(1.1,1.47),new THREE.MeshBasicMaterial({transparent:true,side:THREE.DoubleSide}));
- paper3d.position.set(0,.25,0);paper3d.rotation.x=-.5;paper3d.visible=false;
+ paper3d.position.set(0,.05,.15);paper3d.rotation.x=-.5;paper3d.scale.setScalar(.85);paper3d.visible=false;
  var myPaper=paper3d;myPaper.userData.textureState='loading';myPaper.userData.gen=gen;
  myPaper.userData.readyPromise=new Promise(function(res){var settled=false;myPaper.userData.settleReady=function(ok){if(settled)return;settled=true;res(!!ok);};});
  var bg=getComputedStyle(document.querySelector('#oysterMsg')).backgroundImage;var m=bg.match(/url\("?([^")]+)/);var texUrl=m?m[1].trim():'';
  if(!texUrl||texUrl==='none'){myPaper.userData.textureState='failed';myPaper.userData.settleReady(false);}
- else{try{new THREE.TextureLoader().load(texUrl,function(tx){if(gen!==buildGen||paper3d!==myPaper){tx.dispose();myPaper.userData.settleReady(false);return;}myPaper.material.map=tx;myPaper.material.needsUpdate=true;myPaper.userData.ready=true;myPaper.userData.textureState='ready';myPaper.userData.settleReady(true);if(myPaper.userData.wantShow){myPaper.visible=true;myPaper.position.set(0,.25,0);myPaper.scale.setScalar(.55);window.__drawOyster(1);}},undefined,function(){if(gen===buildGen&&paper3d===myPaper)myPaper.userData.textureState='failed';myPaper.userData.settleReady(false);});}catch(err){myPaper.userData.textureState='failed';myPaper.userData.settleReady(false);}}
+ else{try{new THREE.TextureLoader().load(texUrl,function(tx){if(gen!==buildGen||paper3d!==myPaper){tx.dispose();myPaper.userData.settleReady(false);return;}myPaper.material.map=tx;myPaper.material.needsUpdate=true;myPaper.userData.ready=true;myPaper.userData.textureState='ready';myPaper.userData.settleReady(true);if(myPaper.userData.wantShow){myPaper.visible=true;myPaper.position.set(0,.05,.15);myPaper.rotation.x=-.5;myPaper.scale.setScalar(.85);window.__drawOyster(1);}},undefined,function(){if(gen===buildGen&&paper3d===myPaper)myPaper.userData.textureState='failed';myPaper.userData.settleReady(false);});}catch(err){myPaper.userData.textureState='failed';myPaper.userData.settleReady(false);}}
  group.add(bottom,bottomIn,top,pearl,paper3d);
  group.rotation.x=.35;
 }
@@ -1455,7 +1453,7 @@ window.__drawOyster=function(open){if(!top)build(window.__oysterVariant!==1);
  top.rotation.x=-open*1.85;pearl.position.y=.05+open*.55;pearl.scale.setScalar((.6+open*.4)*(window.__pearlScale==null?1:window.__pearlScale));
  renderer.render(scene,cam);};
 var t0=null;
-window.__showPaper3d=function(){if(paper3d){paper3d.userData.wantShow=true;if(paper3d.userData.textureState==='ready'){paper3d.visible=true;paper3d.position.set(0,.25,0);paper3d.scale.setScalar(.55);}}window.__drawOyster(1);};
+window.__showPaper3d=function(){if(paper3d){paper3d.userData.wantShow=true;if(paper3d.userData.textureState==='ready'){paper3d.visible=true;paper3d.position.set(0,.05,.15);paper3d.rotation.x=-.5;paper3d.scale.setScalar(.85);}}window.__drawOyster(1);};
 window.__emergePaper3d=function(done,opId,isCurrent){
  if(activeEmerge)settleEmerge(activeEmerge,'cancelled');
  var paper=paper3d,gen=buildGen;
@@ -1466,14 +1464,23 @@ window.__emergePaper3d=function(done,opId,isCurrent){
   if(op.settled)return;
   if(!valid()){settleEmerge(op,'cancelled');return;}
   if(!paper||paper.userData.textureState!=='ready'){settleEmerge(op,'failed');return;}
-  paper.userData.wantShow=false;paper.visible=true;paper.position.set(0,.25,0);paper.scale.setScalar(.55);paper.rotation.x=-.5;
+  paper.userData.wantShow=false;paper.visible=true;paper.position.set(0,.05,.15);paper.scale.setScalar(.85);paper.rotation.x=-.5;
+  var msgEl=document.querySelector('#oysterMsg'),cvRect=cv.getBoundingClientRect();
+  var finalH=(msgEl?msgEl.offsetHeight*.7:313),z1=3.5;
+  var viewH=2*(cam.position.z-z1)*Math.tan(cam.fov*Math.PI/360);
+  var scale1=(finalH/Math.max(1,cvRect.height))*viewH/1.47;
+  var y1=0;
+  for(var it=0;it<10;it++){paper.position.set(0,y1,z1);paper.updateWorldMatrix(true,false);
+   var pv=new THREE.Vector3().setFromMatrixPosition(paper.matrixWorld).project(cam);
+   y1-=pv.y*viewH/2;}
+  paper.position.set(0,.05,.15);
   var t1=performance.now();
   function frame(now){
    op.raf=null;
    if(op.settled)return;
    if(!valid()){settleEmerge(op,'cancelled');return;}
    var q=Math.min(1,(now-t1)/2400);var e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;
-   paper.position.y=.25+e*1.1;paper.position.z=e*2.2;paper.scale.setScalar(.55+e*1.5);paper.rotation.x=-.5+e*.5;
+   paper.position.y=.05+e*(y1-.05);paper.position.z=.15+e*(z1-.15);paper.scale.setScalar(.85+e*(scale1-.85));paper.rotation.x=-.5+e*.15;
    window.__drawOyster(1);
    if(q<1){op.raf=requestAnimationFrame(frame);}else{paper.visible=false;window.__drawOyster(1);settleEmerge(op,'success');}
   }
