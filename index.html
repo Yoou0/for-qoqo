@@ -1686,10 +1686,10 @@ function buildCat(o){
  shadow.rotation.x=-Math.PI/2;shadow.position.y=.015;shadow.scale.y=.42;g.add(shadow);
  return {g:g,torso:torso,chest:chest,head:head,tail:tail,lids:lids,phase:o.phase,nextBlink:2+Math.random()*3.5};
 }
-var small=buildCat({bodyW:.42,bodyH:.52,bodyD:.4,legH:.52,legR:.085,headR:.4,phase:0});
-small.g.position.set(-.78,-1.62,.18);scene.add(small.g);
-var tall=buildCat({bodyW:.38,bodyH:.68,bodyD:.36,legH:.86,legR:.075,headR:.37,phase:2.4});
-tall.g.position.set(.72,-1.62,-.05);scene.add(tall.g);
+var small=buildCat({bodyW:.4,bodyH:.5,bodyD:.42,legH:.55,legR:.105,headR:.32,phase:0});
+small.g.position.set(-.85,-1.62,.18);small.g.rotation.y=.55;scene.add(small.g);
+var tall=buildCat({bodyW:.36,bodyH:.62,bodyD:.4,legH:.88,legR:.095,headR:.3,phase:2.4});
+tall.g.position.set(.8,-1.62,-.05);tall.g.rotation.y=-.5;scene.add(tall.g);
 var cats=[small,tall],start=performance.now(),running=true;
 document.addEventListener('visibilitychange',function(){running=!document.hidden;});
 function frame(now){
