@@ -1428,7 +1428,7 @@ function shellGeo(seed){
 var group=new THREE.Group();scene.add(group);
 var top,bottom,pearl,paper3d;
 var buildGen=0;
-function build(gold){buildGen++;var gen=buildGen;
+function build(gold){if(window.__emergeRaf){cancelAnimationFrame(window.__emergeRaf);window.__emergeRaf=null;}buildGen++;var gen=buildGen;
  while(group.children.length){var old=group.children[0];group.remove(old);old.traverse&&old.traverse(function(o){if(o.geometry)o.geometry.dispose();if(o.material){if(o.material.map)o.material.map.dispose();o.material.dispose();}});}
  var outer=new THREE.MeshPhysicalMaterial({color:gold?0x9a6424:0x7488a3,metalness:.6,roughness:.45,clearcoat:.7,side:THREE.DoubleSide});
  var inner=new THREE.MeshPhysicalMaterial({color:gold?0xf2d8ae:0xd6e2f2,metalness:.35,roughness:.28,clearcoat:1,iridescence:.8,side:THREE.DoubleSide});
