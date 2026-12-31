@@ -1427,8 +1427,9 @@ function shellGeo(seed){
 }
 var group=new THREE.Group();scene.add(group);
 var top,bottom,pearl,paper3d;
-function build(gold){
- while(group.children.length)group.remove(group.children[0]);
+var buildGen=0;
+function build(gold){buildGen++;var gen=buildGen;
+ while(group.children.length){var old=group.children[0];group.remove(old);old.traverse&&old.traverse(function(o){if(o.geometry)o.geometry.dispose();if(o.material){if(o.material.map)o.material.map.dispose();o.material.dispose();}});}
  var outer=new THREE.MeshPhysicalMaterial({color:gold?0x9a6424:0x7488a3,metalness:.6,roughness:.45,clearcoat:.7,side:THREE.DoubleSide});
  var inner=new THREE.MeshPhysicalMaterial({color:gold?0xf2d8ae:0xd6e2f2,metalness:.35,roughness:.28,clearcoat:1,iridescence:.8,side:THREE.DoubleSide});
  bottom=new THREE.Mesh(shellGeo(gold?1:4),outer);bottom.rotation.x=Math.PI;bottom.position.y=-.15;
@@ -1440,7 +1441,7 @@ function build(gold){
  pearl.position.y=.05;
  paper3d=new THREE.Mesh(new THREE.PlaneGeometry(1.1,1.47),new THREE.MeshBasicMaterial({transparent:true,side:THREE.DoubleSide}));
  paper3d.position.set(0,.25,0);paper3d.rotation.x=-.5;paper3d.visible=false;
- var bg=getComputedStyle(document.querySelector('#oysterMsg')).backgroundImage;var m=bg.match(/url\("?([^")]+)/);if(m)new THREE.TextureLoader().load(m[1],function(tx){paper3d.material.map=tx;paper3d.material.needsUpdate=true;});
+ var bg=getComputedStyle(document.querySelector('#oysterMsg')).backgroundImage;var m=bg.match(/url\("?([^")]+)/);if(m){var myPaper=paper3d;new THREE.TextureLoader().load(m[1],function(tx){if(gen!==buildGen||paper3d!==myPaper){tx.dispose();return;}myPaper.material.map=tx;myPaper.material.needsUpdate=true;},undefined,function(){});}
  group.add(bottom,bottomIn,top,pearl,paper3d);
  group.rotation.x=.35;
 }
