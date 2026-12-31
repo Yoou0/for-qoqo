@@ -1054,7 +1054,7 @@ function tryPlace(id,slot){
 }
 function checkBoth(){
   if(posting||!pinDone||!stampsDone)return;
-  posting=true;
+  posting=true;['#sideL','#sideR','#slots'].forEach(s=>{const e=document.querySelector(s);if(e)e.replaceChildren()});
   setStatus('Posting...');
   const env=$('#envelope'), mb=$('#mailboxWrap'), stageEl=$('#stage'), stage=stageEl.getBoundingClientRect();
   const mr=mb.getBoundingClientRect(), er=env.getBoundingClientRect();
