@@ -856,14 +856,14 @@ function press(k){
       locked=true; pinDone=true; $('#pinMsg').textContent='smart girl';
       $('#lock').classList.add('open'); $('#dots').classList.add('gold');
       setTimeout(()=>{$('#pad').classList.add('leaving');$('#dots').classList.add('leaving');
-        $('#envelope').classList.add('rise');$('#mailboxWrap').classList.add('glow');},650);
+        $('#mailboxWrap').classList.add('glow');},650);
       setTimeout(()=>{const pad=$('#pad'),env=$('#envelope');
         const rise=pad.offsetHeight*0.72;
         $('#pinMsg').style.transition='opacity .5s ease';$('#pinMsg').style.opacity='0';
         env.classList.remove('rise');env.classList.add('gliding');
-        env.style.transform='translateY(-'+rise+'px) scale(1.02)';window.__glideY=-rise;
+        env.style.transform='';window.__glideY=0;
         const tray=$('#tray');tray.style.transition='transform 1.05s cubic-bezier(.35,.02,.2,1)';
-        tray.style.transform='translateY(-'+(rise*0.55)+'px)';},1250);
+        },1250);
       setTimeout(()=>{checkBoth();},2400);
     }else{
       locked=true; wrongTries++; $('#pinMsg').textContent=wrongTries>=2?'when were you born, beautiful?':'try again, my love';
@@ -1077,11 +1077,11 @@ function checkBoth(){
   env.style.setProperty('--gy',(window.__glideY||0)+'px');env.style.setProperty('--dx',dx+'px');env.style.setProperty('--dy',dy+'px');
   env.style.setProperty('--s',endScale);env.style.setProperty('--eh',envH+'px');
   const snowCv=document.querySelector('#snowCv');if(snowCv)snowCv.style.display='none';
-  env.classList.add('fly');
-  setTimeout(()=>{env.classList.remove('fly');env.classList.add('feed');},1300);
+  document.querySelectorAll('#slots img,#slots .slot img').forEach(i=>{i.style.transition='opacity .45s';i.style.opacity='0'});setTimeout(()=>env.classList.add('fly'),480);
+  setTimeout(()=>{env.classList.remove('fly');env.classList.add('feed');},1780);
   setTimeout(()=>{flap.classList.add('closing');flap.classList.remove('open');mb.classList.remove('open');},2120);
-  setTimeout(()=>{statusEl.innerHTML='<b>POSTED</b>&nbsp; Posted';},2100);
-  setTimeout(()=>{if(window.__waterDone)return;window.__waterDone=true;var w=document.createElement('div');w.style.cssText='position:fixed;inset:0;z-index:999;background:linear-gradient(180deg,#7fd4e8,#1a6f8a 40%,#0b3d5c);transform:translateY(100%);transition:transform 1.6s cubic-bezier(.6,0,.3,1);border-radius:50% 50% 46% 46%/72% 72% 30% 30% 50% 0 0/60px 60px 0 0';document.body.appendChild(w);requestAnimationFrame(()=>{w.style.transform='translateY(0)'});setTimeout(()=>{$('#oceanPage').classList.remove('hidden');w.style.transition='transform 1.4s ease-in';w.style.transform='translateY(-100%)';setTimeout(()=>w.remove(),1500);},1700);const p=$('#pin');if(p)p.remove();setTimeout(()=>window.__startKoi&&window.__startKoi(),300);},2650);
+  setTimeout(()=>{statusEl.innerHTML='<b>POSTED</b>&nbsp; Posted';},2100);setTimeout(()=>{mb.style.transition='opacity .5s';mb.style.opacity='0';flap.style.opacity='0';front.style.opacity='0';},2600);
+  setTimeout(()=>{if(window.__waterDone)return;window.__waterDone=true;var w=document.createElement('div');w.style.cssText='position:fixed;inset:0;z-index:999;background:linear-gradient(180deg,#7fd4e8,#1a6f8a 40%,#0b3d5c);transform:translateY(100%);transition:transform 1.6s cubic-bezier(.6,0,.3,1);border-radius:50% 50% 46% 46%/72% 72% 30% 30% 50% 0 0/60px 60px 0 0';document.body.appendChild(w);requestAnimationFrame(()=>{w.style.transform='translateY(0)'});setTimeout(()=>{$('#oceanPage').classList.remove('hidden');w.style.transition='transform 1.4s ease-in';w.style.transform='translateY(-100%)';setTimeout(()=>w.remove(),1500);},1700);const p=$('#pin');if(p)p.remove();setTimeout(()=>window.__startKoi&&window.__startKoi(),300);},3200);
 }
 
 /* ---------- scrapbook continue ---------- */
