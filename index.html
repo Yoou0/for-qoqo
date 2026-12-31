@@ -1375,7 +1375,7 @@ var MSGS=["as a new year begins I just wanna let u know how much u mean to me h
 document.querySelector('#oceanPage').addEventListener('click',function(e){
  if(busy)return;
  if(stage===1){busy=true;oy.classList.add('crack');for(var fi=0;fi<14;fi++){var fr=document.createElement('div');fr.className='pearlFrag';fr.style.left='50%';fr.style.top='54%';document.body.appendChild(fr);(function(el){requestAnimationFrame(function(){el.style.transform='translate('+(Math.random()*220-110)+'px,'+(Math.random()*180-90)+'px)';el.style.opacity='0';});setTimeout(function(){el.remove();},1100);})(fr);}if(window.__crackPearl)window.__crackPearl(function(){oy.classList.remove('crack');if(window.__showPaper3d)window.__showPaper3d();msg.classList.add('show','inside');msg.style.visibility='hidden';stage=2;busy=false;});return;}
- if(stage===2&&msg.classList.contains('inside')){busy=true;var myOp=++opId;activeOp=myOp;if(window.__emergePaper3d){window.__emergePaper3d(function(outcome){if(myOp!==activeOp)return;activeOp=++opId;if(outcome!=='success'){busy=false;msg.classList.remove('show','inside');msg.style.visibility='';oy.classList.remove('show','open','crack');stage=0;return;}msg.style.visibility='';msg.classList.remove('inside');oy.classList.remove('show','open');busy=false;if(window.__startLetterScroll)window.__startLetterScroll();if(usedFish[0]&&usedFish[1]){var ss2=document.querySelector('#seaSentence');if(ss2)ss2.classList.add('revealed');}},myOp);}else{busy=false;}return;} if(stage===2){if(usedFish[0]&&usedFish[1]){var ss=document.querySelector('#seaSentence');if(ss)ss.classList.add('revealed');}msg.classList.remove('show');stage=0;activeOp=++opId;return;}
+ if(stage===2&&msg.classList.contains('inside')){busy=true;var myOp=++opId;activeOp=myOp;if(window.__emergePaper3d){window.__emergePaper3d(function(outcome){if(myOp!==activeOp)return;activeOp=++opId;if(outcome!=='success'){busy=false;msg.classList.remove('show','inside');msg.style.visibility='';oy.classList.remove('show','open','crack');stage=0;return;}msg.style.visibility='';msg.classList.remove('inside');oy.classList.remove('show','open');busy=false;if(window.__startLetterScroll)window.__startLetterScroll();if(usedFish[0]&&usedFish[1]){var ss2=document.querySelector('#seaSentence');if(ss2)ss2.classList.add('revealed');}},myOp,function(){return myOp===activeOp;});}else{busy=false;}return;} if(stage===2){if(usedFish[0]&&usedFish[1]){var ss=document.querySelector('#seaSentence');if(ss)ss.classList.add('revealed');}msg.classList.remove('show');stage=0;activeOp=++opId;return;}
  var pos=window.__fishPos;if(!pos)return;
  var best=null,bd=1e9;
  var r=document.querySelector('#koiCanvas').getBoundingClientRect();pos.forEach(function(p){var d=Math.hypot(e.clientX-(p.x+r.left),e.clientY-(p.y+r.top));if(d<bd){bd=d;best=p;}});
@@ -1456,12 +1456,12 @@ window.__drawOyster=function(open){if(!top)build(window.__oysterVariant!==1);
  renderer.render(scene,cam);};
 var t0=null;
 window.__showPaper3d=function(){if(paper3d){paper3d.userData.wantShow=true;if(paper3d.userData.textureState==='ready'){paper3d.visible=true;paper3d.position.set(0,.25,0);paper3d.scale.setScalar(.55);}}window.__drawOyster(1);};
-window.__emergePaper3d=function(done,opId){
+window.__emergePaper3d=function(done,opId,isCurrent){
  if(activeEmerge)settleEmerge(activeEmerge,'cancelled');
  var paper=paper3d,gen=buildGen;
- var op={id:opId,paper:paper,gen:gen,raf:null,settled:false,done:done};
+ var op={id:opId,isCurrent:(typeof isCurrent==='function'?isCurrent:null),paper:paper,gen:gen,raf:null,settled:false,done:done};
  activeEmerge=op;
- function valid(){return !op.settled&&activeEmerge===op&&paper3d===paper&&buildGen===gen;}
+ function valid(){return !op.settled&&activeEmerge===op&&paper3d===paper&&buildGen===gen&&(!op.isCurrent||op.isCurrent());}
  function start(){
   if(op.settled)return;
   if(!valid()){settleEmerge(op,'cancelled');return;}
