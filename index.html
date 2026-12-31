@@ -1441,7 +1441,7 @@ function build(gold){buildGen++;var gen=buildGen;
  pearl.position.y=.05;
  paper3d=new THREE.Mesh(new THREE.PlaneGeometry(1.1,1.47),new THREE.MeshBasicMaterial({transparent:true,side:THREE.DoubleSide}));
  paper3d.position.set(0,.25,0);paper3d.rotation.x=-.5;paper3d.visible=false;
- var bg=getComputedStyle(document.querySelector('#oysterMsg')).backgroundImage;var m=bg.match(/url\("?([^")]+)/);if(m){var myPaper=paper3d;new THREE.TextureLoader().load(m[1],function(tx){if(gen!==buildGen||paper3d!==myPaper){tx.dispose();return;}myPaper.material.map=tx;myPaper.material.needsUpdate=true;},undefined,function(){});}
+ var bg=getComputedStyle(document.querySelector('#oysterMsg')).backgroundImage;var m=bg.match(/url\("?([^")]+)/);if(m){var myPaper=paper3d;new THREE.TextureLoader().load(m[1],function(tx){if(gen!==buildGen||paper3d!==myPaper){tx.dispose();return;}myPaper.material.map=tx;myPaper.material.needsUpdate=true;myPaper.userData.ready=true;},undefined,function(){});}
  group.add(bottom,bottomIn,top,pearl,paper3d);
  group.rotation.x=.35;
 }
@@ -1449,7 +1449,7 @@ window.__drawOyster=function(open){if(!top)build(window.__oysterVariant!==1);
  top.rotation.x=-open*1.85;pearl.position.y=.05+open*.55;pearl.scale.setScalar((.6+open*.4)*(window.__pearlScale==null?1:window.__pearlScale));
  renderer.render(scene,cam);};
 var t0=null;
-window.__showPaper3d=function(){if(paper3d){paper3d.visible=true;paper3d.position.set(0,.25,0);paper3d.scale.setScalar(.55);}window.__drawOyster(1);};
+window.__showPaper3d=function(){if(paper3d&&paper3d.userData.ready){paper3d.visible=true;paper3d.position.set(0,.25,0);paper3d.scale.setScalar(.55);}window.__drawOyster(1);};
 window.__emergePaper3d=function(done){var t1=performance.now();function f(now){var q=Math.min(1,(now-t1)/2400);var e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;if(paper3d){paper3d.position.y=.25+e*1.1;paper3d.position.z=e*2.2;paper3d.scale.setScalar(.55+e*1.5);paper3d.rotation.x=-.5+e*.5;}window.__drawOyster(1);if(q<1)requestAnimationFrame(f);else{if(paper3d)paper3d.visible=false;if(done)done();}}requestAnimationFrame(f);};
 window.__buildOyster=function(){window.__pearlScale=null;build(window.__oysterVariant!==1);window.__drawOyster(0);};window.__animateOyster=function(){t0=performance.now();
  function f(now){var q=Math.min(1,(now-t0)/1800);var e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;window.__drawOyster(e);if(q<1)requestAnimationFrame(f);}requestAnimationFrame(f);};
