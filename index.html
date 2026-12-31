@@ -1063,8 +1063,8 @@ function checkBoth(){
   const dx=slotX-(er.left+er.width/2),dy=(slotY+er.height*endScale/2)-(er.top+er.height/2);
   env.style.animation='none';env.style.transition='transform 2.4s cubic-bezier(.45,.05,.25,1)';
   mb.classList.add('open');requestAnimationFrame(()=>{env.style.transform='translate('+dx+'px,'+dy+'px) scale('+endScale+')'});
-  setTimeout(()=>{mb.style.transition='opacity .5s';mb.style.opacity='0'},3300);
-  setTimeout(()=>{document.querySelectorAll('#snowCv').forEach(c=>c.remove());$('#oceanPage').classList.remove('hidden');const pp=$('#pin');if(pp)pp.remove();setTimeout(()=>window.__startKoi&&window.__startKoi(),300);},3950);
+  setTimeout(()=>{env.style.transition='transform .9s ease-in,opacity .9s';env.style.transform='translate('+dx+'px,'+(dy+mr.height*.22)+'px) scale('+endScale+')';env.style.opacity='0';mb.classList.remove('open')},2500);
+  setTimeout(()=>{document.querySelectorAll('#snowCv').forEach(c=>c.remove());$('#oceanPage').classList.remove('hidden');const pp=$('#pin');if(pp)pp.remove();setTimeout(()=>window.__startKoi&&window.__startKoi(),300);},3600);
 }
 
 /* ---------- scrapbook continue ---------- */
