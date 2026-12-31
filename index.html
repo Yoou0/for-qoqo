@@ -674,6 +674,9 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 .pearlFrag{position:fixed;width:7px;height:7px;border-radius:50%;background:#fff6dd;box-shadow:0 0 12px #ffe9b0;z-index:47;pointer-events:none;transition:all 1s ease-out}
 #oyster.gold #oysterCanvas{transform:scaleX(1.12)}
 #oyster.silver #oysterCanvas{transform:scaleY(1.1)}
+
+#oysterMsg.show.inside{transform:translate(-50%,-50%) scale(.25);transition:transform 2.2s cubic-bezier(.25,.8,.25,1),opacity 1s ease}
+#oysterMsg.show{transition:transform 2.2s cubic-bezier(.25,.8,.25,1),opacity 1s ease}
 </style>
 </head>
 <body>
@@ -1368,8 +1371,8 @@ var MSGS=["as a new year begins I just wanna let u know how much u mean to me h
 "ومن جيد غيداء التثني كأنما\nأتتك بليتيها من الرشإ الفردِ\nكأن عليها كل عقد ملاحةٍ\nوحسنًا وإن أمست وأضحت بلا عقدِ"];
 document.querySelector('#oceanPage').addEventListener('click',function(e){
  if(busy)return;
- if(stage===1){busy=true;oy.classList.add('crack');for(var fi=0;fi<14;fi++){var fr=document.createElement('div');fr.className='pearlFrag';fr.style.left='50%';fr.style.top='54%';document.body.appendChild(fr);(function(el){requestAnimationFrame(function(){el.style.transform='translate('+(Math.random()*220-110)+'px,'+(Math.random()*180-90)+'px)';el.style.opacity='0';});setTimeout(function(){el.remove();},1100);})(fr);}if(window.__crackPearl)window.__crackPearl();setTimeout(function(){oy.classList.remove('show','open','crack');msg.classList.add('show');if(usedFish[0]&&usedFish[1]){setTimeout(function(){var ss2=document.querySelector('#seaSentence');if(ss2)ss2.classList.add('revealed');},1300);}if(window.__startLetterScroll)window.__startLetterScroll();stage=2;busy=false;},900);return;}
- if(stage===2){if(usedFish[0]&&usedFish[1]){var ss=document.querySelector('#seaSentence');if(ss)ss.classList.add('revealed');}msg.classList.remove('show');stage=0;return;}
+ if(stage===1){busy=true;oy.classList.add('crack');for(var fi=0;fi<14;fi++){var fr=document.createElement('div');fr.className='pearlFrag';fr.style.left='50%';fr.style.top='54%';document.body.appendChild(fr);(function(el){requestAnimationFrame(function(){el.style.transform='translate('+(Math.random()*220-110)+'px,'+(Math.random()*180-90)+'px)';el.style.opacity='0';});setTimeout(function(){el.remove();},1100);})(fr);}if(window.__crackPearl)window.__crackPearl();setTimeout(function(){oy.classList.remove('show','open','crack');msg.classList.add('show','inside');if(usedFish[0]&&usedFish[1]){setTimeout(function(){var ss2=document.querySelector('#seaSentence');if(ss2)ss2.classList.add('revealed');},1300);}if(window.__startLetterScroll)window.__startLetterScroll();stage=2;busy=false;},900);return;}
+ if(stage===2&&msg.classList.contains('inside')){msg.classList.remove('inside');oy.classList.remove('show','open');return;} if(stage===2){if(usedFish[0]&&usedFish[1]){var ss=document.querySelector('#seaSentence');if(ss)ss.classList.add('revealed');}msg.classList.remove('show');stage=0;return;}
  var pos=window.__fishPos;if(!pos)return;
  var best=null,bd=1e9;
  var r=document.querySelector('#koiCanvas').getBoundingClientRect();pos.forEach(function(p){var d=Math.hypot(e.clientX-(p.x+r.left),e.clientY-(p.y+r.top));if(d<bd){bd=d;best=p;}});
