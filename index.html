@@ -1370,6 +1370,7 @@ if(koiSec){function move(e){var t=e.touches?e.touches[0]:e;
 var oy=document.querySelector('#oyster'),msg=document.querySelector('#oysterMsg'),stage=0,busy=false,usedFish={},opId=0,activeOp=0;
 var MSGS=["as a new year begins I just wanna let u know how much u mean to me having u in my life is one of the most beautiful things that ever happened to me and I'm so grateful for every moment every laugh every little memory and everything we share together\n\ni dunno what this new year has waiting for us but ik one thing for sure i want u to be part of every chapter of it i want more memories with u more late night talks more laughs more little moments and more reasons to fall in love with u every single day\n\nthx for being u for making my days warmer and for being someone so special to my heart I hope this year brings u all the happiness u deserve makes ur dreams come true and gives u a million reasons to smile\n\nno matter what this year brings i hope we keep choosing each other growing together and making our own little world even more beautiful\n\ni wolf u sm and if there's one thing I wish for this new year it's to have many more years with u",
 "ومن جيد غيداء التثني كأنما\nأتتك بليتيها من الرشإ الفردِ\nكأن عليها كل عقد ملاحةٍ\nوحسنًا وإن أمست وأضحت بلا عقدِ"];
+window.__MSGS=MSGS;
 document.querySelector('#oceanPage').addEventListener('click',function(e){
  if(busy)return;
  if(stage===1){busy=true;oy.classList.add('crack');for(var fi=0;fi<14;fi++){var fr=document.createElement('div');fr.className='pearlFrag';fr.style.left='50%';fr.style.top='54%';document.body.appendChild(fr);(function(el){requestAnimationFrame(function(){el.style.transform='translate('+(Math.random()*220-110)+'px,'+(Math.random()*180-90)+'px)';el.style.opacity='0';});setTimeout(function(){el.remove();},1100);})(fr);}if(window.__crackPearl)window.__crackPearl(function(){oy.classList.remove('crack');if(window.__showPaper3d)window.__showPaper3d();msg.classList.add('show','inside');msg.style.visibility='hidden';stage=2;busy=false;});return;}
@@ -1440,12 +1441,48 @@ function build(gold){if(activeEmerge)settleEmerge(activeEmerge,'cancelled');if(p
  pearl=new THREE.Mesh(new THREE.SphereGeometry(.42,48,32),new THREE.MeshPhysicalMaterial({color:gold?0xfff0d6:0xf4f8ff,metalness:.15,roughness:.12,clearcoat:1,iridescence:1}));
  pearl.position.y=.05;
  paper3d=new THREE.Mesh(new THREE.PlaneGeometry(1.1,1.47),new THREE.MeshBasicMaterial({transparent:true,side:THREE.DoubleSide}));
- paper3d.position.set(0,.05,.15);paper3d.rotation.x=-.5;paper3d.scale.setScalar(.85);paper3d.visible=false;
+ paper3d.position.set(0,.4,.1);paper3d.rotation.x=-.5;paper3d.scale.setScalar(1.2);paper3d.visible=false;
  var myPaper=paper3d;myPaper.userData.textureState='loading';myPaper.userData.gen=gen;
  myPaper.userData.readyPromise=new Promise(function(res){var settled=false;myPaper.userData.settleReady=function(ok){if(settled)return;settled=true;res(!!ok);};});
  var bg=getComputedStyle(document.querySelector('#oysterMsg')).backgroundImage;var m=bg.match(/url\("?([^")]+)/);var texUrl=m?m[1].trim():'';
  if(!texUrl||texUrl==='none'){myPaper.userData.textureState='failed';myPaper.userData.settleReady(false);}
- else{try{new THREE.TextureLoader().load(texUrl,function(tx){if(gen!==buildGen||paper3d!==myPaper){tx.dispose();myPaper.userData.settleReady(false);return;}myPaper.material.map=tx;myPaper.material.needsUpdate=true;myPaper.userData.ready=true;myPaper.userData.textureState='ready';myPaper.userData.settleReady(true);if(myPaper.userData.wantShow){myPaper.visible=true;myPaper.position.set(0,.05,.15);myPaper.rotation.x=-.5;myPaper.scale.setScalar(.85);window.__drawOyster(1);}},undefined,function(){if(gen===buildGen&&paper3d===myPaper)myPaper.userData.textureState='failed';myPaper.userData.settleReady(false);});}catch(err){myPaper.userData.textureState='failed';myPaper.userData.settleReady(false);}}
+ else{try{new THREE.TextureLoader().load(texUrl,function(baseTx){var img=baseTx.image;
+  var finish=function(){
+   if(gen!==buildGen||paper3d!==myPaper){baseTx.dispose();myPaper.userData.settleReady(false);return;}
+   var cnv=document.createElement('canvas');cnv.width=615;cnv.height=820;
+   var ctx=cnv.getContext('2d');ctx.drawImage(img,0,0,615,820);baseTx.dispose();
+   ctx.fillStyle='#3a2410';
+   var texts=window.__MSGS||['',''];
+   if(gold){
+    ctx.font='italic 24px Lora, Georgia, serif';ctx.textAlign='left';ctx.textBaseline='alphabetic';
+    ctx.save();ctx.beginPath();ctx.rect(92,307,431,304);ctx.clip();
+    var y=331;
+    texts[0].split('\n\n').forEach(function(para,pi){
+     if(pi>0)y+=37;
+     var words=para.split(' '),line='';
+     words.forEach(function(w){
+      var test=line?line+' '+w:w;
+      if(ctx.measureText(test).width>431&&line){ctx.fillText(line,92,y);y+=37;line=w;}
+      else line=test;});
+     if(line){ctx.fillText(line,92,y);y+=37;}});
+    ctx.restore();
+   }else{
+    ctx.font='24px Amiri, serif';ctx.textAlign='center';ctx.textBaseline='alphabetic';
+    var offs=[48,-48,33,-33];
+    texts[1].split('\n').forEach(function(l,li){
+     ctx.fillText(l,307+(offs[li]||0),331+li*48);});
+   }
+   var tx=new THREE.CanvasTexture(cnv);
+   myPaper.material.map=tx;myPaper.material.needsUpdate=true;
+   myPaper.userData.ready=true;myPaper.userData.textureState='ready';
+   myPaper.userData.settleReady(true);
+   if(myPaper.userData.wantShow){myPaper.visible=true;myPaper.position.set(0,.4,.1);myPaper.rotation.x=-.5;myPaper.scale.setScalar(1.2);window.__drawOyster(1);}
+  };
+  if(document.fonts&&document.fonts.load){
+   Promise.all([document.fonts.load('italic 24px Lora'),document.fonts.load('24px Amiri')])
+    .then(finish,finish);
+  }else finish();
+ },undefined,function(){if(gen===buildGen&&paper3d===myPaper)myPaper.userData.textureState='failed';myPaper.userData.settleReady(false);});}catch(err){myPaper.userData.textureState='failed';myPaper.userData.settleReady(false);}}
  group.add(bottom,bottomIn,top,pearl,paper3d);
  group.rotation.x=.35;
 }
@@ -1453,7 +1490,7 @@ window.__drawOyster=function(open){if(!top)build(window.__oysterVariant!==1);
  top.rotation.x=-open*1.85;pearl.position.y=.05+open*.55;pearl.scale.setScalar((.6+open*.4)*(window.__pearlScale==null?1:window.__pearlScale));
  renderer.render(scene,cam);};
 var t0=null;
-window.__showPaper3d=function(){if(paper3d){paper3d.userData.wantShow=true;if(paper3d.userData.textureState==='ready'){paper3d.visible=true;paper3d.position.set(0,.05,.15);paper3d.rotation.x=-.5;paper3d.scale.setScalar(.85);}}window.__drawOyster(1);};
+window.__showPaper3d=function(){if(paper3d){paper3d.userData.wantShow=true;if(paper3d.userData.textureState==='ready'){paper3d.visible=true;paper3d.position.set(0,.4,.1);paper3d.rotation.x=-.5;paper3d.scale.setScalar(1.2);}}window.__drawOyster(1);};
 window.__emergePaper3d=function(done,opId,isCurrent){
  if(activeEmerge)settleEmerge(activeEmerge,'cancelled');
  var paper=paper3d,gen=buildGen;
@@ -1464,7 +1501,7 @@ window.__emergePaper3d=function(done,opId,isCurrent){
   if(op.settled)return;
   if(!valid()){settleEmerge(op,'cancelled');return;}
   if(!paper||paper.userData.textureState!=='ready'){settleEmerge(op,'failed');return;}
-  paper.userData.wantShow=false;paper.visible=true;paper.position.set(0,.05,.15);paper.scale.setScalar(.85);paper.rotation.x=-.5;
+  paper.userData.wantShow=false;paper.visible=true;paper.position.set(0,.4,.1);paper.scale.setScalar(1.2);paper.rotation.x=-.5;
   var msgEl=document.querySelector('#oysterMsg'),oyEl=document.querySelector('#oyster');
   var finalW=(msgEl?msgEl.offsetWidth*.7:235),finalH=(msgEl?msgEl.offsetHeight*.7:313),z1=3.5;
   var targetCx=window.innerWidth/2,targetCy=window.innerHeight*.54;
@@ -1510,14 +1547,17 @@ window.__emergePaper3d=function(done,opId,isCurrent){
    y1+=(mr.top+mr.height/2-targetCy)*(viewH/finalCanvas.height);}
   window.__emergeAlign={target:{cx:targetCx,cy:targetCy,w:finalW,h:finalH},
    canvas:finalCanvas,ndc:{x:ndcX,y:ndcY},x1:x1,y1:y1,scale1:scale1};
-  paper.position.set(0,.05,.15);paper.quaternion.copy(q0);paper.scale.setScalar(.85);
+  paper.position.set(0,.4,.1);paper.quaternion.copy(q0);paper.scale.setScalar(1.2);
   var t1=performance.now();
   function frame(now){
    op.raf=null;
    if(op.settled)return;
    if(!valid()){settleEmerge(op,'cancelled');return;}
    var q=Math.min(1,(now-t1)/2400);var e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;
-   paper.position.x=e*x1;paper.position.y=.05+e*(y1-.05);paper.position.z=.15+e*(z1-.15);paper.scale.setScalar(.85+e*(scale1-.85));paper.quaternion.slerpQuaternions(q0,q1,e);
+   var bx=(1-e)*(1-e)*0+2*(1-e)*e*(x1*.35)+e*e*x1;
+   var by=(1-e)*(1-e)*.4+2*(1-e)*e*.75+e*e*y1;
+   var bz=(1-e)*(1-e)*.1+2*(1-e)*e*1.9+e*e*z1;
+   paper.position.set(bx,by,bz);paper.scale.setScalar(1.2+e*(scale1-1.2));paper.quaternion.slerpQuaternions(q0,q1,e);
    window.__drawOyster(1);
    if(q<1){op.raf=requestAnimationFrame(frame);}else{
     paper.updateWorldMatrix(true,false);
