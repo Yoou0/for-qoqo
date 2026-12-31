@@ -660,7 +660,7 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 #letterScroll::-webkit-scrollbar{display:none}
 
 #oysterMsg{width:min(69vw,288px)}
-#oysterMsg:not(.rtl){padding:47% 15% 34%}
+#oysterMsg:not(.rtl){padding:50% 15% 34%}
 #letterScroll{text-wrap:pretty;hyphens:none}
 </style>
 </head>
@@ -1356,7 +1356,7 @@ var MSGS=["as a new year begins I just wanna let u know how much u mean to me ha
 "ومن جيد غيداء التثني كأنما\nأتتك بليتيها من الرشإ الفردِ\nكأن عليها كل عقد ملاحةٍ\nوحسنًا وإن أمست وأضحت بلا عقدِ"];
 document.querySelector('#oceanPage').addEventListener('click',function(e){
  if(busy)return;
- if(stage===1){busy=true;oy.classList.add('crack');if(window.__crackPearl)window.__crackPearl();setTimeout(function(){oy.classList.remove('show','open','crack');msg.classList.add('show');stage=2;busy=false;},900);return;}
+ if(stage===1){busy=true;oy.classList.add('crack');if(window.__crackPearl)window.__crackPearl();setTimeout(function(){oy.classList.remove('show','open','crack');msg.classList.add('show');if(window.__startLetterScroll)window.__startLetterScroll();stage=2;busy=false;},900);return;}
  if(stage===2){msg.classList.remove('show');stage=0;return;}
  var pos=window.__fishPos;if(!pos)return;
  var best=null,bd=1e9;
@@ -1365,7 +1365,7 @@ document.querySelector('#oceanPage').addEventListener('click',function(e){
  busy=true;
  oy.className=best.variant===0?'gold':'silver';window.__oysterVariant=best.variant;if(window.__buildOyster)window.__buildOyster();
  oy.style.transition='none';oy.style.left=(best.x+r.left)+'px';oy.style.top=(best.y+r.top)+'px';void oy.offsetWidth;oy.style.transition='';
- if(best.variant===1){msg.innerHTML=MSGS[1].split('\n').map(function(l){return '<span class="pl">'+l+'</span>'}).join('');}else{msg.innerHTML='<div id="letterScroll">'+MSGS[0].replace(/\n\n/g,'<br>')+'</div>';setTimeout(function(){var s=document.querySelector('#letterScroll');if(!s)return;var stop=false;s.addEventListener('touchstart',function(){stop=true},{passive:true});s.addEventListener('wheel',function(){stop=true},{passive:true});var t0=performance.now();function f(now){if(stop)return;var q=Math.min(1,(now-t0)/60000);s.scrollTop=(s.scrollHeight-s.clientHeight)*q;if(q<1)requestAnimationFrame(f);}requestAnimationFrame(f);},1600);}
+ if(best.variant===1){msg.innerHTML=MSGS[1].split('\n').map(function(l){return '<span class="pl">'+l+'</span>'}).join('');}else{msg.innerHTML='<div id="letterScroll">'+MSGS[0].replace(/\n\n/g,'<br>')+'</div>';window.__startLetterScroll=function(){setTimeout(function(){var s=document.querySelector('#letterScroll');if(!s)return;var stop=false;s.addEventListener('touchstart',function(){stop=true},{passive:true});s.addEventListener('wheel',function(){stop=true},{passive:true});var t0=performance.now();function f(now){if(stop)return;var q=Math.min(1,(now-t0)/80000);s.scrollTop=(s.scrollHeight-s.clientHeight)*q;if(q<1)requestAnimationFrame(f);}requestAnimationFrame(f);},2000);};}
  msg.className=best.variant===1?'rtl':'';
  requestAnimationFrame(function(){oy.classList.add('show');});
  setTimeout(function(){oy.style.left='50%';oy.style.top='54%';oy.classList.add('open');if(window.__animateOyster)window.__animateOyster();stage=1;busy=false;},1300);
