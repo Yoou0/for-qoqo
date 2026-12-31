@@ -631,7 +631,7 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 
 #oyster{width:min(58vw,240px);height:auto}
 #oysterImg{width:100%;display:block;border-radius:18px;mix-blend-mode:screen;filter:drop-shadow(0 18px 40px rgba(0,0,0,.7))}
-#oyster{transition:all 1.4s cubic-bezier(.2,.9,.25,1.1)}
+#oyster{transition:all 2.2s cubic-bezier(.25,.8,.25,1)}
 
 #oysterCanvas{width:100%;display:block}
 </style>
@@ -1329,7 +1329,7 @@ var MSGS=[
 "ومن جيد غيداء التثني كأنما\nأتتك بليتيها من الرشإ الفردِ\nكأن عليها كل عقد ملاحةٍ\nوحسنًا وإن أمست وأضحت بلا عقدِ"];
 document.querySelector('#oceanPage').addEventListener('click',function(e){
  if(busy)return;
- if(stage===1){busy=true;oy.classList.add('crack');setTimeout(function(){oy.classList.remove('show','open','crack');msg.classList.add('show');stage=2;busy=false;},900);return;}
+ if(stage===1){busy=true;oy.classList.add('crack');if(window.__crackPearl)window.__crackPearl();setTimeout(function(){oy.classList.remove('show','open','crack');msg.classList.add('show');stage=2;busy=false;},900);return;}
  if(stage===2){msg.classList.remove('show');stage=0;return;}
  var pos=window.__fishPos;if(!pos)return;
  var best=null,bd=1e9;
@@ -1361,7 +1361,7 @@ var cv=document.querySelector('#oysterCanvas');if(!cv||!window.THREE)return;
 var renderer=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
 renderer.setSize(420,340,false);renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
 var scene=new THREE.Scene();
-var cam=new THREE.PerspectiveCamera(38,420/340,.1,100);cam.position.set(0,1.4,7);cam.lookAt(0,0,0);
+var cam=new THREE.PerspectiveCamera(38,420/340,.1,100);cam.position.set(0,1.6,8.6);cam.lookAt(0,0,0);
 scene.add(new THREE.AmbientLight(0x7788aa,.42));
 var key=new THREE.DirectionalLight(0xfff2dd,.85);key.position.set(-3,5,4);scene.add(key);
 var rim=new THREE.PointLight(0xffd9a0,.9,20);rim.position.set(3,1,3);scene.add(rim);
@@ -1404,6 +1404,10 @@ var t0=null;
 window.__animateOyster=function(){build(window.__oysterVariant!==1);t0=performance.now();
  function f(now){var q=Math.min(1,(now-t0)/1800);var e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;window.__drawOyster(e);if(q<1)requestAnimationFrame(f);}requestAnimationFrame(f);};
 })();
+</script>
+
+<script>
+window.__crackPearl=function(){var t0=performance.now();function f(now){var q=Math.min(1,(now-t0)/1100);if(window.__drawOyster)window.__drawOyster(1-q*.15);if(q<1)requestAnimationFrame(f);}requestAnimationFrame(f);};
 </script>
 </body>
 </html>
