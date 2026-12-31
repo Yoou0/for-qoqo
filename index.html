@@ -666,6 +666,9 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 
 #oysterMsg.rtl,#oysterMsg:not(.rtl){width:min(86vw,360px)}
 #oysterMsg.show{transform:translate(-50%,-50%) scale(.7)}
+
+#seaSentence{opacity:0 !important;visibility:hidden;transition:opacity 1.2s ease}
+#seaSentence.revealed{opacity:.7 !important;visibility:visible}
 </style>
 </head>
 <body>
@@ -1361,7 +1364,7 @@ var MSGS=["as a new year begins I just wanna let u know how much u mean to me h
 document.querySelector('#oceanPage').addEventListener('click',function(e){
  if(busy)return;
  if(stage===1){busy=true;oy.classList.add('crack');if(window.__crackPearl)window.__crackPearl();setTimeout(function(){oy.classList.remove('show','open','crack');msg.classList.add('show');if(window.__startLetterScroll)window.__startLetterScroll();stage=2;busy=false;},900);return;}
- if(stage===2){msg.classList.remove('show');stage=0;return;}
+ if(stage===2){msg.classList.remove('show');stage=0;if(usedFish[0]&&usedFish[1]){var ss=document.querySelector('#seaSentence');if(ss)ss.classList.add('revealed');}return;}
  var pos=window.__fishPos;if(!pos)return;
  var best=null,bd=1e9;
  var r=document.querySelector('#koiCanvas').getBoundingClientRect();pos.forEach(function(p){var d=Math.hypot(e.clientX-(p.x+r.left),e.clientY-(p.y+r.top));if(d<bd){bd=d;best=p;}});
