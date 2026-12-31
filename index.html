@@ -1565,9 +1565,9 @@ window.__emergePaper3d=function(done,opId,isCurrent){
    var q=Math.min(1,(now-t1)/2400);var e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;
    var keys=[
     {e:0,p:[0,.85,.3],s:1.52,q:q0},
-    {e:.25,p:[x1*.05,1,.85],s:1.78,q:new THREE.Quaternion().setFromEuler(new THREE.Euler(-.45,.55,.08))},
-    {e:.5,p:[x1*.2,1.15,1.7],s:2.1,q:new THREE.Quaternion().setFromEuler(new THREE.Euler(-.15,.75,.05))},
-    {e:.75,p:[x1*.6,Math.max(1.6,y1*.77),2.7],s:scale1*.8,q:new THREE.Quaternion().setFromEuler(new THREE.Euler(-.55,.25,0))},
+    {e:.3,p:[x1*.02,1.95,.35],s:1.62,q:new THREE.Quaternion().setFromEuler(new THREE.Euler(-.35,.15,0))},
+    {e:.55,p:[x1*.2,2.15,1.35],s:1.95,q:new THREE.Quaternion().setFromEuler(new THREE.Euler(-.2,.55,.03))},
+    {e:.8,p:[x1*.65,Math.max(2.1,y1),2.75],s:scale1*.8,q:new THREE.Quaternion().setFromEuler(new THREE.Euler(-.55,.2,0))},
     {e:1,p:[x1,y1,z1],s:scale1,q:q1}];
    var seg=0;while(seg<3&&e>keys[seg+1].e)seg++;
    var ka=keys[seg],kb=keys[seg+1];
