@@ -1441,7 +1441,7 @@ function build(gold){buildGen++;var gen=buildGen;
  pearl.position.y=.05;
  paper3d=new THREE.Mesh(new THREE.PlaneGeometry(1.1,1.47),new THREE.MeshBasicMaterial({transparent:true,side:THREE.DoubleSide}));
  paper3d.position.set(0,.25,0);paper3d.rotation.x=-.5;paper3d.visible=false;
- var bg=getComputedStyle(document.querySelector('#oysterMsg')).backgroundImage;var m=bg.match(/url\("?([^")]+)/);if(m){var myPaper=paper3d;myPaper.userData.readyPromise=new Promise(function(res,rej){myPaper.userData._res=res;myPaper.userData._rej=rej;});new THREE.TextureLoader().load(m[1],function(tx){if(gen!==buildGen||paper3d!==myPaper){tx.dispose();return;}myPaper.material.map=tx;myPaper.material.needsUpdate=true;myPaper.userData.ready=true;if(myPaper.userData._res)myPaper.userData._res();},undefined,function(e){if(myPaper.userData._rej)myPaper.userData._rej(e);});}
+ var bg=getComputedStyle(document.querySelector('#oysterMsg')).backgroundImage;var m=bg.match(/url\("?([^")]+)/);if(!m){paper3d.userData.readyPromise=Promise.reject(new Error('missing texture'));}if(m){var myPaper=paper3d;myPaper.userData.readyPromise=new Promise(function(res,rej){myPaper.userData._res=res;myPaper.userData._rej=rej;});new THREE.TextureLoader().load(m[1],function(tx){if(gen!==buildGen||paper3d!==myPaper){tx.dispose();return;}myPaper.material.map=tx;myPaper.material.needsUpdate=true;myPaper.userData.ready=true;if(myPaper.userData._res)myPaper.userData._res();},undefined,function(e){if(myPaper.userData._rej)myPaper.userData._rej(e);});}
  group.add(bottom,bottomIn,top,pearl,paper3d);
  group.rotation.x=.35;
 }
