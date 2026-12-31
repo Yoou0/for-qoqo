@@ -677,6 +677,9 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 
 #oysterMsg.show.inside{transform:translate(-50%,-38%) scale(.16) rotateX(18deg);transition:transform 2.2s cubic-bezier(.25,.8,.25,1),opacity 1s ease}
 #oysterMsg.show{transition:transform 2.2s cubic-bezier(.25,.8,.25,1),opacity 1s ease}
+
+@keyframes paperEmerge{0%{transform:translate(-50%,-38%) scale(.16) rotateX(18deg)}45%{transform:translate(-50%,-62%) scale(.34) rotateX(8deg)}100%{transform:translate(-50%,-50%) scale(.7) rotateX(0)}}
+#oysterMsg.show.emerging{animation:paperEmerge 2.4s cubic-bezier(.25,.8,.25,1) forwards}
 </style>
 </head>
 <body>
@@ -1372,7 +1375,7 @@ var MSGS=["as a new year begins I just wanna let u know how much u mean to me h
 document.querySelector('#oceanPage').addEventListener('click',function(e){
  if(busy)return;
  if(stage===1){busy=true;oy.classList.add('crack');for(var fi=0;fi<14;fi++){var fr=document.createElement('div');fr.className='pearlFrag';fr.style.left='50%';fr.style.top='54%';document.body.appendChild(fr);(function(el){requestAnimationFrame(function(){el.style.transform='translate('+(Math.random()*220-110)+'px,'+(Math.random()*180-90)+'px)';el.style.opacity='0';});setTimeout(function(){el.remove();},1100);})(fr);}if(window.__crackPearl)window.__crackPearl();setTimeout(function(){oy.classList.remove('crack');msg.classList.add('show','inside');stage=2;busy=false;},900);return;}
- if(stage===2&&msg.classList.contains('inside')){busy=true;msg.classList.remove('inside');if(window.__startLetterScroll)window.__startLetterScroll();setTimeout(function(){oy.classList.remove('show','open');},700);setTimeout(function(){busy=false;if(usedFish[0]&&usedFish[1]){var ss2=document.querySelector('#seaSentence');if(ss2)ss2.classList.add('revealed');}},2300);return;} if(stage===2){if(usedFish[0]&&usedFish[1]){var ss=document.querySelector('#seaSentence');if(ss)ss.classList.add('revealed');}msg.classList.remove('show');stage=0;return;}
+ if(stage===2&&msg.classList.contains('inside')){busy=true;msg.classList.remove('inside');msg.classList.add('emerging');setTimeout(function(){msg.classList.remove('emerging');},2450);if(window.__startLetterScroll)window.__startLetterScroll();setTimeout(function(){oy.classList.remove('show','open');},700);setTimeout(function(){busy=false;if(usedFish[0]&&usedFish[1]){var ss2=document.querySelector('#seaSentence');if(ss2)ss2.classList.add('revealed');}},2300);return;} if(stage===2){if(usedFish[0]&&usedFish[1]){var ss=document.querySelector('#seaSentence');if(ss)ss.classList.add('revealed');}msg.classList.remove('show');stage=0;return;}
  var pos=window.__fishPos;if(!pos)return;
  var best=null,bd=1e9;
  var r=document.querySelector('#koiCanvas').getBoundingClientRect();pos.forEach(function(p){var d=Math.hypot(e.clientX-(p.x+r.left),e.clientY-(p.y+r.top));if(d<bd){bd=d;best=p;}});
