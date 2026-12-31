@@ -605,6 +605,20 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 .pl0{transform:translateX(7%) !important}.pl1{transform:translateX(-5%) !important}.pl2{transform:translateX(9%) !important}.pl3{transform:translateX(-7%) !important}
 #seaSentence{opacity:.7 !important;visibility:visible !important;user-select:none;-webkit-user-select:none}
 #seaSentence span{opacity:1 !important}
+
+#oyster{position:fixed;width:170px;height:130px;transform:translate(-50%,-50%) scale(.2);opacity:0;z-index:45;pointer-events:none;transition:all 1.3s cubic-bezier(.2,.9,.25,1.15)}
+#oyster.show{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+.shell{position:absolute;left:0;width:170px;height:72px;border-radius:170px 170px 14px 14px;transform-origin:50% 100%;transition:transform 1.5s cubic-bezier(.3,.8,.25,1)}
+#oyster.gold .shell{background:radial-gradient(ellipse at 50% 100%,#ffe3ae,#c98a3d 55%,#7a4a16)}
+#oyster.silver .shell{background:radial-gradient(ellipse at 50% 100%,#ffffff,#aebdd2 55%,#46536a)}
+.shell.top{top:0}.shell.bot{bottom:0;transform:scaleY(-1)}
+#oyster.open .shell.top{transform:rotateX(70deg) translateY(-22px)}
+#pearl{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffe9c4 45%,#c9a06a);box-shadow:0 0 36px rgba(255,220,160,.9);opacity:0;transition:all .9s}
+#oyster.open #pearl{opacity:1}
+#oyster.crack #pearl{transform:scale(1.7);opacity:0}
+#oysterMsg{position:fixed;left:50%;top:54%;width:min(78vw,320px);max-height:62dvh;overflow:auto;background:#f3e3c2;color:#3a2410;border-radius:8px;padding:22px;transform:translate(-50%,-42%) scale(.85);opacity:0;z-index:46;transition:all 1.2s cubic-bezier(.25,.8,.25,1);pointer-events:none;font-size:15px;line-height:1.7;white-space:pre-wrap}
+#oysterMsg.show{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto}
+#oysterMsg.rtl{direction:rtl;text-align:center;font-family:'Amiri',serif;font-size:19px;line-height:2.2}
 </style>
 </head>
 <body>
@@ -650,7 +664,7 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
   <!-- ocean envelope -->
   <section id="oceanPage" class="screen hidden">
     <canvas id="koiCanvas"></canvas>
-    <div id="seaSentence"></div><div id="lyrics"><div id="lyricTop"></div><div id="lyricBottom"></div></div></section>
+    <div id="seaSentence"></div><div id="oyster"><div class="shell top"></div><div class="shell bot"></div><div id="pearl"></div></div><div id="oysterMsg"></div><div id="lyrics"><div id="lyricTop"></div><div id="lyricBottom"></div></div></section>
 
   <!-- finale -->
   <section id="finale" class="screen hidden">
@@ -1237,7 +1251,7 @@ function frame(now){window.__koiOX=((window.__koiOX||0)+(((window.__koiTX||0)*0.
       rg.addColorStop(0,`rgba(${col},${.10*gain})`);rg.addColorStop(1,`rgba(${col},0)`);
       ctx.fillStyle=rg;ctx.beginPath();ctx.arc(x,y,150*scale,0,TAU);ctx.fill();}}
   ctx.globalCompositeOperation='source-over';
-  for(const fish of FISH)drawFish(fish,phase);
+  window.__fishPos=FISH.map(function(fish){var heading=phase-1.13+fish.variant*Math.PI;var radius=RADIUS+13*Math.sin(2*phase+.5);var p=pose(fish,phase,80,heading,radius);return{x:p[0]/ (devicePixelRatio>1?Math.min(devicePixelRatio,2):1),y:p[1]/(devicePixelRatio>1?Math.min(devicePixelRatio,2):1),variant:fish.variant};});for(const fish of FISH)drawFish(fish,phase);
   requestAnimationFrame(frame);
 }
 window.__startKoi=()=>{if(running)return;running=true;size();requestAnimationFrame(frame);};
@@ -1290,6 +1304,31 @@ if(koiSec){function move(e){var t=e.touches?e.touches[0]:e;
 })();
 </script><script>
 (function(){var s=document.querySelector('#seaSentence'),n=0;if(!s)return;s.innerHTML='بحبك قدّ البحر وسمكاته'.split('').map(function(c){return '<span class="on">'+c+'</span>';}).join('');s.classList.add('show');s.style.pointerEvents='auto';s.addEventListener('click',function(){n++;if(n<3)return;n=0;for(var i=0;i<14;i++){var p=document.createElement('div');p.textContent='✿';p.style.cssText='position:fixed;left:'+(38+Math.random()*24)+'%;top:52%;color:#e8b96e;font-size:'+(10+Math.random()*10)+'px;pointer-events:none;z-index:60;transition:all 2.4s ease-out;opacity:.9';document.body.appendChild(p);requestAnimationFrame(function(el){return function(){el.style.transform='translate('+(Math.random()*160-80)+'px,'+(Math.random()*-180-40)+'px) rotate('+(Math.random()*260-130)+'deg)';el.style.opacity='0';};}(p));setTimeout(function(el){return function(){el.remove();};}(p),2500);}});})();
+</script>
+
+<script>
+(function(){
+var oy=document.querySelector('#oyster'),msg=document.querySelector('#oysterMsg'),stage=0,busy=false;
+var MSGS=[
+"Happy New Year my love\n\nAs a new year begins I just wanna let u know how much u mean to me. Having u in my life is one of the most beautiful things that ever happened to me.\n\nI love u sm and if there's one thing I wish for this new year it's to have many more years with u\n\nYoou\n1/1/2027",
+"ومن جيد غيداء التثني كأنما\nأتتك بليتيها من الرشإ الفردِ\nكأن عليها كل عقد ملاحةٍ\nوحسنًا وإن أمست وأضحت بلا عقدِ"];
+document.querySelector('#oceanPage').addEventListener('click',function(e){
+ if(busy)return;
+ if(stage===1){busy=true;oy.classList.add('crack');setTimeout(function(){oy.classList.remove('show','open','crack');msg.classList.add('show');stage=2;busy=false;},900);return;}
+ if(stage===2){msg.classList.remove('show');stage=0;return;}
+ var pos=window.__fishPos;if(!pos)return;
+ var best=null,bd=1e9;
+ pos.forEach(function(p){var d=Math.hypot(e.clientX-p.x,e.clientY-p.y);if(d<bd){bd=d;best=p;}});
+ if(!best||bd>150)return;
+ busy=true;
+ oy.className=best.variant===0?'gold':'silver';
+ oy.style.left=best.x+'px';oy.style.top=best.y+'px';
+ msg.textContent=MSGS[best.variant];
+ msg.className=best.variant===1?'rtl':'';
+ requestAnimationFrame(function(){oy.classList.add('show');});
+ setTimeout(function(){oy.style.left='50%';oy.style.top='54%';oy.classList.add('open');stage=1;busy=false;},1300);
+});
+})();
 </script>
 </body>
 </html>
