@@ -1062,7 +1062,7 @@ function checkBoth(){
   const endScale=(mr.width*0.56)/er.width;
   const dx=slotX-(er.left+er.width/2),dy=(slotY+er.height*endScale/2)-(er.top+er.height/2);
   env.style.animation='none';env.style.transition='transform 3.2s cubic-bezier(.4,.05,.3,1)';
-  mb.classList.add('open');requestAnimationFrame(()=>{env.style.transform='translate('+dx+'px,'+(dy+mr.height*.22)+'px) scale('+endScale+')'});
+  mb.classList.add('open');requestAnimationFrame(()=>{env.style.transform='translate('+dx+'px,'+(dy-mr.height*.05)+'px) scale('+endScale+')'});
   setTimeout(()=>{mb.classList.remove('open');env.style.visibility='hidden'},3250);
   setTimeout(()=>{document.querySelectorAll('#snowCv').forEach(c=>c.remove());$('#oceanPage').classList.remove('hidden');const pp=$('#pin');if(pp)pp.remove();setTimeout(()=>window.__startKoi&&window.__startKoi(),300);},3600);
 }
