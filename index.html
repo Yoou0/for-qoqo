@@ -1637,15 +1637,15 @@ var innerEar=new THREE.MeshStandardMaterial({color:0x6e453c,roughness:.75});
 var irisMat=new THREE.MeshStandardMaterial({color:0xd99a2b,roughness:.25,metalness:.15,emissive:0x3a2200});
 var pupilMat=new THREE.MeshBasicMaterial({color:0x050505});
 var noseMat=new THREE.MeshStandardMaterial({color:0x2a1c1e,roughness:.5});
-function ell(rx,ry,rz,mat){var m=new THREE.Mesh(new THREE.SphereGeometry(1,36,28),mat||fur);m.scale.set(rx,ry,rz);return m;}
+function ell(rx,ry,rz,mat){var geo=new THREE.SphereGeometry(1,36,28);var p=geo.attributes.position;for(var i=0;i<p.count;i++){var x=p.getX(i),y=p.getY(i),z=p.getZ(i);var n=1+Math.sin(x*22+y*17)*Math.cos(z*19)*.018;p.setXYZ(i,x*n,y*n,z*n);}geo.computeVertexNormals();var m=new THREE.Mesh(geo,mat||fur);m.scale.set(rx,ry,rz);return m;}
 function buildCat(o){
  var g=new THREE.Group();
- var torso=ell(o.bodyW,o.bodyH,o.bodyD);torso.position.y=o.legH+o.bodyH*.82;g.add(torso);
- var chest=ell(o.bodyW*.88,o.bodyH*.72,o.bodyD*.92,furSoft);chest.position.set(0,o.legH+o.bodyH*1.02,o.bodyD*.28);g.add(chest);
- var hips=ell(o.bodyW*1.02,o.bodyH*.62,o.bodyD);hips.position.set(0,o.legH+o.bodyH*.42,-o.bodyD*.12);g.add(hips);
- var neck=ell(o.headR*.62,o.headR*.7,o.headR*.62);neck.position.y=o.legH+o.bodyH*1.62;g.add(neck);
+ var torso=ell(o.bodyW,o.bodyH*.66,o.bodyD*1.85);torso.position.y=o.legH+o.bodyH*.55;g.add(torso);
+ var chest=ell(o.bodyW*.9,o.bodyH*.62,o.bodyD*.85,furSoft);chest.position.set(0,o.legH+o.bodyH*.58,o.bodyD*1.25);g.add(chest);
+ var hips=ell(o.bodyW*1.02,o.bodyH*.6,o.bodyD*.85);hips.position.set(0,o.legH+o.bodyH*.55,-o.bodyD*1.25);g.add(hips);
+ var neck=ell(o.headR*.62,o.headR*.75,o.headR*.7);neck.position.set(0,o.legH+o.bodyH*.95,o.bodyD*1.65);neck.rotation.x=.5;g.add(neck);
  [-1,1].forEach(function(s){
-  [o.bodyD*.55,-o.bodyD*.55].forEach(function(z){
+  [o.bodyD*1.35,-o.bodyD*1.35].forEach(function(z){
    var leg=new THREE.Mesh(new THREE.CylinderGeometry(o.legR*.82,o.legR,o.legH,20),fur);
    leg.position.set(s*o.bodyW*.52,o.legH/2,z);g.add(leg);
    var paw=ell(o.legR*1.25,o.legR*.72,o.legR*1.7);paw.position.set(s*o.bodyW*.52,o.legR*.6,z+o.legR*.7);g.add(paw);
@@ -1654,7 +1654,7 @@ function buildCat(o){
  });
  var tailCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(o.bodyW*.7,o.legH+o.bodyH*.5,-o.bodyD*.8),new THREE.Vector3(o.bodyW*1.55,o.legH*.75,-o.bodyD*.4),new THREE.Vector3(o.bodyW*1.7,o.legR*1.1,o.bodyD*.7),new THREE.Vector3(o.bodyW*1.25,o.legR*1.4,o.bodyD*1.25)]);
  var tail=new THREE.Mesh(new THREE.TubeGeometry(tailCurve,32,o.legR*.52,12),fur);g.add(tail);
- var head=new THREE.Group();head.position.y=o.legH+o.bodyH*1.62+o.headR*.82;g.add(head);
+ var head=new THREE.Group();head.position.set(0,o.legH+o.bodyH*1.05+o.headR*.75,o.bodyD*1.95);g.add(head);
  var skull=ell(o.headR,o.headR*.92,o.headR*.9);head.add(skull);
  [-1,1].forEach(function(s){var cheek=ell(o.headR*.52,o.headR*.46,o.headR*.5,furSoft);cheek.position.set(s*o.headR*.58,-o.headR*.28,o.headR*.42);head.add(cheek);});
  var muzzle=ell(o.headR*.46,o.headR*.34,o.headR*.42,furSoft);muzzle.position.set(0,-o.headR*.38,o.headR*.72);head.add(muzzle);
