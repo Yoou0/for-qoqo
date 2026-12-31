@@ -1365,7 +1365,7 @@ document.querySelector('#oceanPage').addEventListener('click',function(e){
  var pos=window.__fishPos;if(!pos)return;
  var best=null,bd=1e9;
  var r=document.querySelector('#koiCanvas').getBoundingClientRect();pos.forEach(function(p){var d=Math.hypot(e.clientX-(p.x+r.left),e.clientY-(p.y+r.top));if(d<bd){bd=d;best=p;}});
- if(!best||bd>150)return;
+ if(!best||bd>150)return;if(usedFish[best.variant])return;usedFish[best.variant]=1;
  busy=true;
  oy.className=best.variant===0?'gold':'silver';window.__oysterVariant=best.variant;if(window.__buildOyster)window.__buildOyster();
  oy.style.transition='none';oy.style.left=(best.x+r.left)+'px';oy.style.top=(best.y+r.top)+'px';void oy.offsetWidth;oy.style.transition='';
