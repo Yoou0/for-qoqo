@@ -1682,6 +1682,7 @@ function buildCat(o){
    head.add(whisker);
   }
  });
+ [torso,chest,hips].forEach(function(part){for(var fi=1;fi<=3;fi++){var shell=part.clone();shell.material=new THREE.MeshStandardMaterial({color:0x23242c,roughness:1,transparent:true,opacity:.16-fi*.04});shell.scale.multiplyScalar(1+fi*.035);g.add(shell);}});
  var shadow=new THREE.Mesh(new THREE.CircleGeometry(o.bodyW*1.7,32),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.38}));
  shadow.rotation.x=-Math.PI/2;shadow.position.y=.015;shadow.scale.y=.42;g.add(shadow);
  return {g:g,torso:torso,chest:chest,head:head,tail:tail,lids:lids,phase:o.phase,nextBlink:2+Math.random()*3.5};
