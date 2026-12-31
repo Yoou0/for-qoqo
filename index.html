@@ -1336,8 +1336,8 @@ document.querySelector('#oceanPage').addEventListener('click',function(e){
  pos.forEach(function(p){var d=Math.hypot(e.clientX-p.x,e.clientY-p.y);if(d<bd){bd=d;best=p;}});
  if(!best||bd>150)return;
  busy=true;
- oy.className=best.variant===0?'gold':'silver';window.__oysterVariant=best.variant;if(window.__drawOyster)window.__drawOyster(0);
- oy.style.left=best.x+'px';oy.style.top=best.y+'px';
+ oy.className=best.variant===0?'gold':'silver';window.__oysterVariant=best.variant;if(window.__buildOyster)window.__buildOyster();
+ oy.style.transition='none';oy.style.left=best.x+'px';oy.style.top=best.y+'px';void oy.offsetWidth;oy.style.transition='';
  msg.textContent=MSGS[best.variant];
  msg.className=best.variant===1?'rtl':'';
  requestAnimationFrame(function(){oy.classList.add('show');});
@@ -1398,16 +1398,16 @@ function build(gold){
  group.rotation.x=.35;
 }
 window.__drawOyster=function(open){if(!top)build(window.__oysterVariant!==1);
- top.rotation.x=-open*1.85;pearl.position.y=.05+open*.55;pearl.scale.setScalar(.6+open*.4);
+ top.rotation.x=-open*1.85;pearl.position.y=.05+open*.55;pearl.scale.setScalar((.6+open*.4)*(window.__pearlScale==null?1:window.__pearlScale));
  renderer.render(scene,cam);};
 var t0=null;
-window.__animateOyster=function(){build(window.__oysterVariant!==1);t0=performance.now();
+window.__buildOyster=function(){build(window.__oysterVariant!==1);window.__drawOyster(0);};window.__animateOyster=function(){t0=performance.now();
  function f(now){var q=Math.min(1,(now-t0)/1800);var e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;window.__drawOyster(e);if(q<1)requestAnimationFrame(f);}requestAnimationFrame(f);};
 })();
 </script>
 
 <script>
-window.__crackPearl=function(){var t0=performance.now();function f(now){var q=Math.min(1,(now-t0)/1100);if(window.__drawOyster)window.__drawOyster(1-q*.15);if(q<1)requestAnimationFrame(f);}requestAnimationFrame(f);};
+window.__crackPearl=function(){var t0=performance.now();function f(now){var q=Math.min(1,(now-t0)/1100);window.__pearlScale=1-q;if(window.__drawOyster)window.__drawOyster(1);if(q<1)requestAnimationFrame(f);else window.__pearlScale=null;}requestAnimationFrame(f);};
 </script>
 </body>
 </html>
