@@ -619,6 +619,15 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
 #oysterMsg{position:fixed;left:50%;top:54%;width:min(78vw,320px);max-height:62dvh;overflow:auto;background:#f3e3c2;color:#3a2410;border-radius:8px;padding:22px;transform:translate(-50%,-42%) scale(.85);opacity:0;z-index:46;transition:all 1.2s cubic-bezier(.25,.8,.25,1);pointer-events:none;font-size:15px;line-height:1.7;white-space:pre-wrap}
 #oysterMsg.show{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto}
 #oysterMsg.rtl{direction:rtl;text-align:center;font-family:'Amiri',serif;font-size:19px;line-height:2.2}
+
+#oyster{width:210px;height:170px}
+#oyster.silver #shellTop path:first-child,#oyster.silver #shellBot path:first-child{fill:url(#silverShell)}
+#shellTop{transform-origin:100px 82px;transition:transform 1.5s cubic-bezier(.3,.8,.25,1)}
+#oyster.open #shellTop{transform:rotate(-38deg) translateY(-16px)}
+#pearlSvg{opacity:0;transition:all .9s}
+#oyster.open #pearlSvg{opacity:1;transform:translateY(-10px)}
+#oyster.crack #pearlSvg{opacity:0;transform:scale(1.6);transform-origin:100px 88px}
+#oysterMsg{background:radial-gradient(ellipse at 50% 0%,#fff6e0,#f3e3c2 55%,#d9bd8a);border:1px solid rgba(184,134,43,.6);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.65),inset 0 0 40px rgba(255,255,255,.5)}
 </style>
 </head>
 <body>
@@ -664,7 +673,19 @@ html,body{height:100%;background:#e9dcc4;font-family:'Cormorant Garamond',serif;
   <!-- ocean envelope -->
   <section id="oceanPage" class="screen hidden">
     <canvas id="koiCanvas"></canvas>
-    <div id="seaSentence"></div><div id="oyster"><div class="shell top"></div><div class="shell bot"></div><div id="pearl"></div></div><div id="oysterMsg"></div><div id="lyrics"><div id="lyricTop"></div><div id="lyricBottom"></div></div></section>
+    <div id="seaSentence"></div><div id="oyster"><svg viewBox="0 0 200 160" width="100%" height="100%">
+<defs>
+<radialGradient id="goldShell" cx="50%" cy="90%"><stop offset="0%" stop-color="#ffe3ae"/><stop offset="55%" stop-color="#c98a3d"/><stop offset="100%" stop-color="#6e3f12"/></radialGradient>
+<radialGradient id="silverShell" cx="50%" cy="90%"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#aebdd2"/><stop offset="100%" stop-color="#3c4a61"/></radialGradient>
+<radialGradient id="pearlG" cx="35%" cy="30%"><stop offset="0%" stop-color="#ffffff"/><stop offset="50%" stop-color="#ffe9c4"/><stop offset="100%" stop-color="#b98d4f"/></radialGradient>
+</defs>
+<g id="shellTop"><path d="M100 82 C40 82 12 58 18 34 C26 6 66 -4 100 2 C134 -4 174 6 182 34 C188 58 160 82 100 82Z" fill="url(#goldShell)" stroke="rgba(60,35,8,.55)" stroke-width="2"/>
+<path d="M30 58 C60 34 140 34 170 58 M42 42 C70 22 130 22 158 42 M60 26 C82 14 118 14 140 26" fill="none" stroke="rgba(255,240,200,.45)" stroke-width="2"/></g>
+<g id="shellBot"><path d="M100 82 C40 82 12 106 18 130 C26 158 66 168 100 162 C134 168 174 158 182 130 C188 106 160 82 100 82Z" fill="url(#goldShell)" stroke="rgba(60,35,8,.55)" stroke-width="2"/>
+<ellipse cx="100" cy="96" rx="62" ry="24" fill="rgba(255,246,224,.85)"/>
+<path d="M30 106 C60 130 140 130 170 106 M42 122 C70 142 130 142 158 122" fill="none" stroke="rgba(120,70,20,.35)" stroke-width="2"/></g>
+<circle id="pearlSvg" cx="100" cy="88" r="24" fill="url(#pearlG)"/>
+</svg></div><div id="oysterMsg"></div><div id="lyrics"><div id="lyricTop"></div><div id="lyricBottom"></div></div></section>
 
   <!-- finale -->
   <section id="finale" class="screen hidden">
