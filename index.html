@@ -1054,7 +1054,7 @@ function tryPlace(id,slot){
 }
 function checkBoth(){
   if(posting||!pinDone||!stampsDone)return;
-  posting=true;env.animate([{transform:'translate(0,0) scale(1)'},{transform:'translate('+dx+'px,'+dy+'px) scale('+endScale+')'}],{duration:2400,easing:'cubic-bezier(.45,.05,.25,1)',fill:'forwards'});
+  posting=true;['#sideL','#sideR'].forEach(s=>{const e=document.querySelector(s);if(e)e.replaceChildren()});env.style.animation='none';env.style.transition='transform 2.4s cubic-bezier(.45,.05,.25,1)';requestAnimationFrame(()=>{env.style.transform='translate('+dx+'px,'+dy+'px) scale('+endScale+')'});
   setTimeout(()=>{env.classList.remove('fly');env.classList.add('feed');},3750);
   setTimeout(()=>{flap.classList.add('closing');flap.classList.remove('open');mb.classList.remove('open');},4400);
   setTimeout(()=>{statusEl.innerHTML='<b>POSTED</b>&nbsp; Posted';},2100);setTimeout(()=>{mb.style.transition='opacity .5s';mb.style.opacity='0';flap.style.opacity='0';front.style.opacity='0';},4650);
