@@ -996,8 +996,8 @@ SLOT_ORDER.forEach(id=>{
 function renderTray(){
   trayEl.innerHTML='';
   const sideL=$('#sideL'),sideR=$('#sideR');sideL.innerHTML='';sideR.innerHTML='';
-  const SIDE={6:sideL,7:sideL,5:sideR,2:sideR};
-  trayQueue.slice(0,8).forEach(id=>{
+  const SIDE={6:sideL,7:sideL,3:sideL,1:sideL,5:sideR,2:sideR,0:sideR,4:sideR};
+  [6,7,3,1,5,2,0,4].filter(id=>trayQueue.includes(id)).forEach(id=>{
     const img=document.createElement('img');
     img.src=STAMP_SRC[id];img.className='trayStamp';img.dataset.stamp=id;img.alt=STAMPS[id].name;
     img.addEventListener('pointerdown',e=>startDrag(e,id,img));
